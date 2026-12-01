@@ -1,0 +1,61 @@
+backend:
+  name: github
+  repo: anbor789/igrashky-landing
+  branch: main
+  commit_messages:
+    update: 'Адмінка: оновлено {{slug}}'
+    uploadMedia: 'Адмінка: фото {{path}}'
+    deleteMedia: 'Адмінка: видалено фото {{path}}'
+
+locale: uk
+site_url: https://igrashky-landing.netlify.app
+display_url: https://igrashky-landing.netlify.app
+
+media_folder: src/assets/toys
+public_folder: /src/assets/toys
+media_library:
+  max_file_size: 2097152
+
+collections:
+  - name: toys
+    label: Іграшки
+    editor:
+      preview: false
+    files:
+      - name: list
+        label: Усі іграшки в каруселі
+        file: src/content/toys.json
+        fields:
+          - name: toys
+            label: Іграшки
+            label_singular: іграшку
+            widget: list
+            summary: '{{fields.name}} — {{fields.category}}, {{fields.price}} грн'
+            hint: 'Порядок тут = порядок у каруселі. Перетягуйте, щоб змінити. Щоб видалити, натисніть × справа від іграшки. Після змін натисніть «Опублікувати» вгорі: сайт оновиться за 1–2 хвилини.'
+            fields:
+              - name: name
+                label: Назва
+                widget: string
+                hint: 'До 28 знаків, щоб уміститися у 2 рядки.'
+                pattern: ['^.{1,28}$', 'Назва має бути до 28 знаків.']
+              - name: category
+                label: Категорія
+                widget: select
+                options: [Найменшим, Допитливим, Естетам, Майстрам]
+                default: Найменшим
+              - name: text
+                label: Опис
+                widget: text
+                hint: 'До 200 знаків (5–6 рядків у вікні іграшки).'
+                pattern: ['^[\s\S]{1,200}$', 'Опис має бути до 200 знаків.']
+              - name: price
+                label: Ціна, грн
+                widget: number
+                value_type: int
+                min: 1
+                hint: 'Тільки число, наприклад 500. «грн» додається саме.'
+              - name: photo
+                label: Фото
+                widget: image
+                choose_url: false
+                hint: 'Квадратне, не менше 900×900 пікселів, JPG, до 2 МБ. Назва файлу латиницею, наприклад zaichyk.jpg.'
