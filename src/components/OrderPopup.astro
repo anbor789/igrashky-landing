@@ -2,18 +2,23 @@
 import content from '../content/order.js';
 
 const f = content.form;
+const e = f.errors;
 ---
 
-<dialog class="order-pop" data-order-pop aria-labelledby="order-pop-title">
-  <form class="order-pop__form" action={f.endpoint} method="post" data-order-form>
+<dialog class="order-pop" data-order-pop aria-labelledby="order-pop-title" autofocus>
+  <form class="order-pop__form" action={f.endpoint} method="post" novalidate data-order-form data-err-name={e.name} data-err-contact={e.contact} data-err-phone={e.phone} data-err-email={e.email} data-err-message={e.message}>
     <h3 class="order-pop__title" id="order-pop-title">{content.title}</h3>
     <p class="order-pop__lead">{content.lead}</p>
     <p class="order-pop__toy" data-order-toy-line hidden>{content.toyLabel} <b data-order-toy-name></b></p>
     <input type="hidden" name="toy" data-order-toy />
     <input class="order-pop__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <input class="order-pop__field" type="text" name="name" placeholder={f.name} aria-label={f.name} maxlength="80" required />
-    <input class="order-pop__field" type="text" name="contact" placeholder={f.contact} aria-label={f.contact} maxlength="120" required />
-    <textarea class="order-pop__field order-pop__field--area" name="message" placeholder={content.message} aria-label={content.message} maxlength="2000" required data-order-msg data-tpl={content.toyMessage}></textarea>
+    <div class="order-pop__row">
+      <input class="order-pop__field" type="text" name="name" placeholder={f.name} aria-label={f.name} autocomplete="name" maxlength="80" />
+      <input class="order-pop__field" type="tel" name="phone" placeholder={f.phone} aria-label={f.phone} autocomplete="tel" inputmode="tel" maxlength="20" />
+    </div>
+    <input class="order-pop__field" type="email" name="email" placeholder={f.email} aria-label={f.email} autocomplete="email" maxlength="120" />
+    <p class="order-pop__hint">{f.hint}</p>
+    <textarea class="order-pop__field order-pop__field--area" name="message" placeholder={content.message} aria-label={content.message} maxlength="2000" data-order-msg data-tpl={content.toyMessage}></textarea>
     <button class="btn btn--shine order-pop__btn" type="submit" data-sending={f.sending}>{f.submit}</button>
     <p class="order-pop__consent">{f.consent} <a href={f.consentHref}>{f.consentLink}</a></p>
     <p class="order-pop__status" role="status" data-status data-ok={f.ok} data-error={f.error}></p>
@@ -89,6 +94,26 @@ const f = content.form;
     border-color: var(--color-accent);
   }
 
+  .order-pop__field[aria-invalid='true'] {
+    border-color: var(--field-error);
+  }
+
+  .order-pop__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--order-gap);
+  }
+
+  .order-pop__row .order-pop__field {
+    min-width: 0;
+  }
+
+  .order-pop__hint {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-field-hint) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
   .order-pop__field--area {
     height: var(--field-area-h);
     padding-top: var(--order-gap);
@@ -125,6 +150,10 @@ const f = content.form;
     display: none;
   }
 
+  .order-pop__status[data-state='error'] {
+    color: var(--field-error);
+  }
+
   .order-pop__close {
     position: absolute;
     top: var(--close-inset);
@@ -157,6 +186,7 @@ const f = content.form;
 
 <script>
   import { gsap } from 'gsap';
+  import { check, watch } from '../scripts/form';
 
   const pop = document.querySelector<HTMLDialogElement>('[data-order-pop]');
   const form = pop?.querySelector<HTMLFormElement>('[data-order-form]');
@@ -183,6 +213,7 @@ const f = content.form;
         msg.value = filled;
       }
       status.textContent = '';
+      status.dataset.state = '';
       pop.showModal();
       if (!still) gsap.fromTo(pop, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' });
     };
@@ -201,8 +232,13 @@ const f = content.form;
       if (e.target === pop || (e.target as Element).closest('[data-close]')) pop.close();
     });
 
+    watch(form);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const err = check(form);
+      status.textContent = err;
+      status.dataset.state = err ? 'error' : '';
+      if (err) return;
       btn.disabled = true;
       btn.textContent = btn.dataset.sending!;
       status.textContent = '';
@@ -218,6 +254,7 @@ const f = content.form;
         status.textContent = status.dataset.ok!;
       } catch {
         status.textContent = status.dataset.error!;
+        status.dataset.state = 'error';
       }
       btn.disabled = false;
       btn.textContent = label;

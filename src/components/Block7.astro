@@ -102,6 +102,10 @@ import site from '../content/site.js';
       width: 100%;
     }
 
+    .order__btn {
+      align-self: stretch;
+    }
+
     .order__art {
       width: 100%;
       height: var(--m-b7-img-h);
@@ -130,8 +134,8 @@ import site from '../content/site.js';
     );
 
     const tl = gsap.timeline({ paused: true });
-    icons.forEach((icon, i) =>
-      tl.to(shapes(icon), { strokeDashoffset: 0, duration: 1.2, ease: 'power1.inOut', stagger: 0.04 }, i * 0.3),
+    icons.forEach((icon) =>
+      tl.to(shapes(icon), { strokeDashoffset: 0, duration: 0.4, ease: 'power1.out', stagger: 0.02 }),
     );
 
     ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });

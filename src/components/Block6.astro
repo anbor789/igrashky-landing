@@ -42,7 +42,7 @@ const copies = [0, 1, 2];
     </p>
   </div>
 
-  <dialog class="card" data-card aria-labelledby="card-name">
+  <dialog class="card" data-card aria-labelledby="card-name" autofocus>
     <img class="card__photo" data-f="photo" alt="" width="450" height="450" />
     <div class="card__info">
       <span class="card__pill" data-f="category"></span>
@@ -153,6 +153,15 @@ const copies = [0, 1, 2];
   .popular__toy:hover .popular__face,
   .popular__toy:focus-visible .popular__face {
     transform: translateZ(var(--b6-lift)) scale(var(--b6-hover-scale));
+  }
+
+  .popular__toy:focus-visible {
+    outline: none;
+  }
+
+  .popular__toy:focus-visible .popular__face {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
   }
 
   .popular__face :global(img) {

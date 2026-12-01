@@ -6,7 +6,16 @@ export default {
   form: {
     endpoint: '/.netlify/functions/contact',
     name: 'Ваше ім’я',
-    contact: 'Telegram, Instagram або email для відповіді',
+    phone: 'Телефон',
+    email: 'Email',
+    hint: 'Залиште телефон або email: щось одне обов’язково.',
+    errors: {
+      name: 'Вкажіть ім’я літерами.',
+      contact: 'Вкажіть телефон або email, щоб я могла відповісти.',
+      phone: 'Перевірте номер телефону. Приклад: +380 67 123 45 67.',
+      email: 'Перевірте email. Приклад: name@gmail.com.',
+      message: 'Напишіть ваше повідомлення.',
+    },
     message: 'Ваше запитання',
     submit: 'Надіслати',
     sending: 'Надсилаю…',
