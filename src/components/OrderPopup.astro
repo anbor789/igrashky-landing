@@ -6,7 +6,7 @@ const e = f.errors;
 ---
 
 <dialog class="order-pop" data-order-pop aria-labelledby="order-pop-title" autofocus>
-  <form class="order-pop__form" action={f.endpoint} method="post" novalidate data-order-form data-err-name={e.name} data-err-contact={e.contact} data-err-phone={e.phone} data-err-email={e.email} data-err-message={e.message}>
+  <form class="order-pop__form" action={f.endpoint} method="post" novalidate data-order-form data-err-title={e.title} data-err-name={e.name} data-err-contact={e.contact} data-err-phone={e.phone} data-err-email={e.email} data-err-message={e.message}>
     <h3 class="order-pop__title" id="order-pop-title">{content.title}</h3>
     <p class="order-pop__lead">{content.lead}</p>
     <p class="order-pop__toy" data-order-toy-line hidden>{content.toyLabel} <b data-order-toy-name></b></p>
@@ -95,7 +95,8 @@ const e = f.errors;
   }
 
   .order-pop__field[aria-invalid='true'] {
-    border-color: var(--field-error);
+    border: 2px solid var(--field-error);
+    background: var(--field-error-bg);
   }
 
   .order-pop__row {
@@ -151,6 +152,9 @@ const e = f.errors;
   }
 
   .order-pop__status[data-state='error'] {
+    padding: var(--status-pad);
+    border-radius: var(--field-radius);
+    background: var(--field-error-bg);
     color: var(--field-error);
   }
 
@@ -186,7 +190,7 @@ const e = f.errors;
 
 <script>
   import { gsap } from 'gsap';
-  import { check, watch } from '../scripts/form';
+  import { check, report, watch } from '../scripts/form';
 
   const pop = document.querySelector<HTMLDialogElement>('[data-order-pop]');
   const form = pop?.querySelector<HTMLFormElement>('[data-order-form]');
@@ -236,8 +240,7 @@ const e = f.errors;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = check(form);
-      status.textContent = err;
-      status.dataset.state = err ? 'error' : '';
+      report(form, status, err);
       if (err) return;
       btn.disabled = true;
       btn.textContent = btn.dataset.sending!;

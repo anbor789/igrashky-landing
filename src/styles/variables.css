@@ -245,6 +245,8 @@
   --field-area-h: 96px;
   --field-border: #f3c9d5;
   --field-error: #c62f4f;
+  --field-error-bg: #fde8ec;
+  --status-pad: 10px 14px;
   --fs-field-hint: 13px;
   --focus-ring: 2px solid var(--color-accent-dark);
   --focus-offset: 3px;

@@ -13,7 +13,7 @@ const e = f.errors;
       <h2 class="h2">{content.title}</h2>
       <p>{content.lead}</p>
     </div>
-    <form class="ask__form" action={f.endpoint} method="post" novalidate data-form data-err-name={e.name} data-err-contact={e.contact} data-err-phone={e.phone} data-err-email={e.email} data-err-message={e.message}>
+    <form class="ask__form" action={f.endpoint} method="post" novalidate data-form data-err-title={e.title} data-err-name={e.name} data-err-contact={e.contact} data-err-phone={e.phone} data-err-email={e.email} data-err-message={e.message}>
       <input class="ask__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="ask__row">
         <input class="ask__field" type="text" name="name" placeholder={f.name} aria-label={f.name} autocomplete="name" maxlength="80" />
@@ -124,7 +124,8 @@ const e = f.errors;
   }
 
   .ask__field[aria-invalid='true'] {
-    border-color: var(--field-error);
+    border: 2px solid var(--field-error);
+    background: var(--field-error-bg);
   }
 
   .ask__row {
@@ -180,6 +181,9 @@ const e = f.errors;
   }
 
   .ask__status[data-state='error'] {
+    padding: var(--status-pad);
+    border-radius: var(--field-radius);
+    background: var(--field-error-bg);
     color: var(--field-error);
   }
 
@@ -220,7 +224,7 @@ const e = f.errors;
 </style>
 
 <script>
-  import { check, watch } from '../scripts/form';
+  import { check, report, watch } from '../scripts/form';
 
   const NS = 'http://www.w3.org/2000/svg';
   const banner = document.querySelector<HTMLElement>('[data-ask]');
@@ -236,8 +240,7 @@ const e = f.errors;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = check(form);
-      status.textContent = err;
-      status.dataset.state = err ? 'error' : '';
+      report(form, status, err);
       if (err) return;
       btn.disabled = true;
       btn.textContent = btn.dataset.sending!;
