@@ -105,13 +105,15 @@ const copies = [0, 1, 2];
   .popular__plane {
     position: absolute;
     top: 50%;
+    right: 0;
     left: 0;
     transform: translateY(-50%) rotateZ(var(--b6-tilt)) rotateY(var(--b6-turn));
+    transform-style: preserve-3d;
   }
 
   .popular__track {
     display: flex;
-    perspective: var(--b6-perspective);
+    transform-style: preserve-3d;
   }
 
   .popular__toy {
