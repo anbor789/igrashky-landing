@@ -15,7 +15,7 @@ import site from '../content/site.js';
       <a class="btn btn--shine order__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
     </div>
     <div class="order__art">
-      <Image class="order__photo" src={content.photo.src} alt={content.photo.alt} width={756} />
+      <Image class="order__photo" src={content.photo.src} alt={content.photo.alt} width={756} widths={[400, 756]} sizes="(min-width: 1024px) 756px, 100vw" />
     </div>
   </div>
 </section>

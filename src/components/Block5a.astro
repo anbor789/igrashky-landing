@@ -6,7 +6,7 @@ import content from '../content/block5a.js';
 <section class="about" id={content.id} data-about>
   <div class="about__art">
     <div class="about__spot"></div>
-    <Image class="about__photo" src={content.photo.src} alt={content.photo.alt} width={360} densities={[1, 2]} />
+    <Image class="about__photo" src={content.photo.src} alt={content.photo.alt} width={360} widths={[240, 360, 480, 720]} sizes="(min-width: 1024px) 360px, 240px" />
     <div class="about__thread" aria-hidden="true" set:html={content.thread} />
   </div>
   <div class="about__text">
