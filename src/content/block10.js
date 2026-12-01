@@ -5,6 +5,7 @@ import telegram from '../assets/block10/telegram.svg?raw';
 import email from '../assets/block10/email.svg?raw';
 import instagram from '../assets/block10/instagram.svg?raw';
 import site from './site.js';
+import privacy from './privacy.js';
 
 export default {
   id: 'contacts',
@@ -19,5 +20,6 @@ export default {
     { label: 'Написати мені', href: '#ask', icon: email, local: true },
     { label: 'Instagram', href: site.instagram, icon: instagram },
   ],
-  copy: '© 2026 · Політика конфіденційності',
+  copy: '© 2026 ·',
+  privacy: { label: privacy.title, href: privacy.href },
 };

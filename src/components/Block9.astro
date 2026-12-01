@@ -23,6 +23,7 @@ const e = f.errors;
       <p class="ask__hint">{f.hint}</p>
       <textarea class="ask__field ask__field--area" name="message" placeholder={f.message} aria-label={f.message} maxlength="2000"></textarea>
       <button class="btn ask__btn" type="submit" data-sending={f.sending}>{f.submit}</button>
+      <p class="ask__consent">{f.consent} <a href={f.consentHref}>{f.consentLink}</a></p>
       <p class="ask__status" role="status" data-status data-ok={f.ok} data-error={f.error}></p>
     </form>
   </div>
@@ -161,6 +162,17 @@ const e = f.errors;
     margin: 0;
     font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
     color: var(--color-text-muted);
+  }
+
+  .ask__consent {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-caption) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .ask__consent a {
+    color: var(--color-accent);
+    text-decoration: underline;
   }
 
   .ask__status:empty {

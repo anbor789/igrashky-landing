@@ -20,6 +20,7 @@ const e = f.errors;
     <p class="order-pop__hint">{f.hint}</p>
     <textarea class="order-pop__field order-pop__field--area" name="message" placeholder={content.message} aria-label={content.message} maxlength="2000" data-order-msg data-tpl={content.toyMessage}></textarea>
     <button class="btn btn--shine order-pop__btn" type="submit" data-sending={f.sending}>{f.submit}</button>
+    <p class="order-pop__consent">{f.consent} <a href={f.consentHref}>{f.consentLink}</a></p>
     <p class="order-pop__status" role="status" data-status data-ok={f.ok} data-error={f.error}></p>
   </form>
   <button class="order-pop__close" type="button" data-close aria-label={content.close}>×</button>
@@ -132,6 +133,17 @@ const e = f.errors;
     margin: 0;
     font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
     color: var(--color-text-muted);
+  }
+
+  .order-pop__consent {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-caption) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .order-pop__consent a {
+    color: var(--color-accent);
+    text-decoration: underline;
   }
 
   .order-pop__status:empty {

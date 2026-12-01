@@ -5,6 +5,7 @@ import site from '../content/site.js';
 
 const base = (process.env.URL || site.url).replace(/\/$/, '');
 const share = site.share;
+const { title = site.title, description = site.description } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,11 +13,11 @@ const share = site.share;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
+    <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
     <meta property="og:url" content={base + '/'} />

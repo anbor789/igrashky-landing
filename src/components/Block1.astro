@@ -1,11 +1,13 @@
 ---
 import content from '../content/block1.js';
 import site from '../content/site.js';
+
+const { home = '' } = Astro.props;
 ---
 
 <header class="header" data-header>
   <div class="header__inner">
-    <a class="header__logo" href={content.homeHref} aria-label={content.logo.alt} set:html={content.logo.svg} />
+    <a class="header__logo" href={home + content.homeHref} aria-label={content.logo.alt} set:html={content.logo.svg} />
     <button
       class="header__burger"
       type="button"
@@ -19,7 +21,7 @@ import site from '../content/site.js';
       <span></span>
     </button>
     <nav class="header__menu" id="site-menu" data-menu>
-      {content.menu.map((item) => <a href={item.href}>{item.label}</a>)}
+      {content.menu.map((item) => <a href={home + item.href}>{item.label}</a>)}
       <a class="btn header__menu-btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
     </nav>
     <a class="btn btn--sm header__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
