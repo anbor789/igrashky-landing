@@ -17,7 +17,7 @@ export default {
     { label: 'На замовлення', href: '#order' },
     { label: 'Контакти', href: '#contacts' },
   ],
-  button: 'Замовити в Telegram',
+  button: 'Замовити',
   burgerOpen: 'Відкрити меню',
   burgerClose: 'Закрити меню',
   fab: 'Написати в Telegram',

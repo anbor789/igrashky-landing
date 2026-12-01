@@ -15,13 +15,15 @@ export default async (req) => {
   const name = clean(data.name, 80);
   const contact = clean(data.contact, 120);
   const message = clean(data.message, 2000);
+  const toy = clean(data.toy, 120);
   if (!name || !contact || !message) return new Response('Bad request', { status: 400 });
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return new Response('Not configured', { status: 500 });
 
-  const text = `🧸 Нове повідомлення з сайту\n\nІм’я: ${name}\nКонтакт: ${contact}\n\n${message}`;
+  const head = toy ? `🧸 Нове замовлення з сайту\n\nІграшка: ${toy}\n` : '🧸 Нове повідомлення з сайту\n\n';
+  const text = `${head}Ім’я: ${name}\nКонтакт: ${contact}\n\n${message}`;
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -21,7 +21,7 @@ import site from '../content/site.js';
     <nav class="header__menu" id="site-menu" data-menu>
       {content.menu.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
-    <a class="btn btn--sm header__btn" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
+    <a class="btn btn--sm header__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
   </div>
 </header>
 

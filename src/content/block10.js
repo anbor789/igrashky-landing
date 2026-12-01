@@ -13,7 +13,7 @@ export default {
   thread,
   ball,
   title: 'Дякую, що зазирнули!',
-  button: 'Написати в Telegram',
+  button: 'Замовити іграшку',
   contacts: [
     { label: 'Telegram', href: site.telegram, icon: telegram },
     { label: 'Написати мені', href: '#ask', icon: email, local: true },

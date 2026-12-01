@@ -1,0 +1,205 @@
+---
+import content from '../content/order.js';
+
+const f = content.form;
+---
+
+<dialog class="order-pop" data-order-pop aria-labelledby="order-pop-title">
+  <form class="order-pop__form" action={f.endpoint} method="post" data-order-form>
+    <h3 class="order-pop__title" id="order-pop-title">{content.title}</h3>
+    <p class="order-pop__lead">{content.lead}</p>
+    <p class="order-pop__toy" data-order-toy-line hidden>{content.toyLabel} <b data-order-toy-name></b></p>
+    <input type="hidden" name="toy" data-order-toy />
+    <input class="order-pop__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input class="order-pop__field" type="text" name="name" placeholder={f.name} aria-label={f.name} maxlength="80" required />
+    <input class="order-pop__field" type="text" name="contact" placeholder={f.contact} aria-label={f.contact} maxlength="120" required />
+    <textarea class="order-pop__field order-pop__field--area" name="message" placeholder={content.message} aria-label={content.message} maxlength="2000" required data-order-msg data-tpl={content.toyMessage}></textarea>
+    <button class="btn btn--shine order-pop__btn" type="submit" data-sending={f.sending}>{f.submit}</button>
+    <p class="order-pop__status" role="status" data-status data-ok={f.ok} data-error={f.error}></p>
+  </form>
+  <button class="order-pop__close" type="button" data-close aria-label={content.close}>×</button>
+</dialog>
+
+<style>
+  .order-pop {
+    width: var(--order-w);
+    max-width: calc(100% - 2 * var(--panel-inset));
+    max-height: calc(100dvh - 2 * var(--panel-inset));
+    padding: 0;
+    border: 0;
+    border-radius: var(--dialog-radius);
+    overflow-y: auto;
+    background: var(--color-bg-pink);
+    box-shadow: var(--dialog-shadow);
+  }
+
+  .order-pop::backdrop {
+    background: var(--dialog-veil);
+  }
+
+  .order-pop__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--order-gap);
+    padding: var(--m-dialog-pad);
+  }
+
+  .order-pop__title {
+    margin: 0;
+    padding-right: var(--close-size);
+    font: var(--fw-regular) var(--fs-m-h2) / var(--lh-tight) var(--font-display);
+    color: var(--color-accent);
+  }
+
+  .order-pop__lead,
+  .order-pop__toy {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .order-pop__toy b {
+    font-weight: var(--fw-medium);
+    color: var(--color-accent-dark);
+  }
+
+  .order-pop__trap {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+  }
+
+  .order-pop__field {
+    width: 100%;
+    height: var(--field-h);
+    padding: var(--field-pad);
+    border: 1px solid var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--color-white);
+    font: var(--fw-regular) var(--fs-field) / var(--lh-text) var(--font-text);
+    color: var(--color-text);
+    outline: none;
+    transition: border-color var(--dur-fast);
+  }
+
+  .order-pop__field:focus {
+    border-color: var(--color-accent);
+  }
+
+  .order-pop__field--area {
+    height: var(--field-area-h);
+    padding-top: var(--order-gap);
+    resize: none;
+  }
+
+  .order-pop__btn {
+    align-self: stretch;
+    border: 0;
+  }
+
+  .order-pop__btn:disabled {
+    opacity: 0.6;
+  }
+
+  .order-pop__status {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .order-pop__status:empty {
+    display: none;
+  }
+
+  .order-pop__close {
+    position: absolute;
+    top: var(--close-inset);
+    right: var(--close-inset);
+    width: var(--close-size);
+    height: var(--close-size);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-white);
+    font: var(--fw-regular) var(--fs-close) / 1 var(--font-text);
+    color: var(--color-text);
+    cursor: var(--cursor-arrow);
+  }
+
+  @media (min-width: 768px) {
+    .order-pop__form {
+      padding: var(--order-pad);
+    }
+
+    .order-pop__title {
+      font-size: var(--fs-t-h2);
+    }
+
+    .order-pop__btn {
+      align-self: flex-start;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const pop = document.querySelector<HTMLDialogElement>('[data-order-pop]');
+  const form = pop?.querySelector<HTMLFormElement>('[data-order-form]');
+
+  if (pop && form) {
+    const toyInput = form.querySelector<HTMLInputElement>('[data-order-toy]')!;
+    const toyLine = form.querySelector<HTMLElement>('[data-order-toy-line]')!;
+    const toyName = form.querySelector<HTMLElement>('[data-order-toy-name]')!;
+    const msg = form.querySelector<HTMLTextAreaElement>('[data-order-msg]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const label = btn.textContent;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const open = (toy: string) => {
+      toyInput.value = toy;
+      toyName.textContent = toy;
+      toyLine.hidden = !toy;
+      if (toy && !msg.value.trim()) msg.value = msg.dataset.tpl!.replace('{toy}', toy);
+      status.textContent = '';
+      pop.showModal();
+      if (!still) gsap.fromTo(pop, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' });
+    };
+
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest<HTMLElement>('[data-order-open]');
+      if (!link) return;
+      e.preventDefault();
+      const parent = link.closest('dialog');
+      const toy = parent?.querySelector('[data-f=name]')?.textContent?.trim() ?? '';
+      parent?.close();
+      open(toy);
+    });
+
+    pop.addEventListener('click', (e) => {
+      if (e.target === pop || (e.target as Element).closest('[data-close]')) pop.close();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = btn.dataset.sending!;
+      status.textContent = '';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = status.dataset.ok!;
+      } catch {
+        status.textContent = status.dataset.error!;
+      }
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  }
+</script>

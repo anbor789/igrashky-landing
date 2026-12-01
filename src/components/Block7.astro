@@ -12,7 +12,7 @@ import site from '../content/site.js';
         {content.icons.map((icon) => <span class="order__icon" data-draw set:html={icon} />)}
       </div>
       <p>{content.text}</p>
-      <a class="btn btn--shine order__btn" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
+      <a class="btn btn--shine order__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
     </div>
     <div class="order__art">
       <Image class="order__photo" src={content.photo.src} alt={content.photo.alt} width={756} />

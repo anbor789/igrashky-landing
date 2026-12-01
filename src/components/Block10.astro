@@ -12,7 +12,7 @@ import site from '../content/site.js';
     <div class="foot__thanks">
       <span class="foot__bear" role="img" aria-label={content.bearLabel} data-bear set:html={content.bear} />
       <h2 class="foot__title">{content.title}</h2>
-      <a class="btn btn--shine foot__btn" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
+      <a class="btn btn--shine foot__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
     </div>
 
     <div class="foot__row">
