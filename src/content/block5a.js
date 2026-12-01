@@ -1,4 +1,4 @@
-import photo from '../assets/block5a/ganna.png';
+import photo from '../assets/block5a/ganna-viazhe.png';
 import thread from '../assets/block5a/nytka.svg?raw';
 
 export default {
