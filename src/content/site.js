@@ -2,8 +2,7 @@ export default {
   lang: 'uk',
   title: 'Гачкомрії — в\'язані іграшки ручної роботи',
   description: 'В\'язані іграшки ручної роботи від Ганни. Замовлення через Telegram.',
-  // TODO: адреса сайту після публікації на Netlify (там підставляється сама)
-  url: 'https://igrashky.netlify.app',
+  url: 'https://igrashky-landing.netlify.app',
   share: {
     title: 'Іграшки, що зберігають тепло',
     description: 'В\'язані іграшки ручної роботи від Ганни. Натуральні. Безпечні. З краплинкою душі.',
