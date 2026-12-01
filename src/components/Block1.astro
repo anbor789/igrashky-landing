@@ -1,0 +1,295 @@
+---
+import content from '../content/block1.js';
+import site from '../content/site.js';
+---
+
+<header class="header" data-header>
+  <div class="header__inner">
+    <a class="header__logo" href={content.homeHref} aria-label={content.logo.alt} set:html={content.logo.svg} />
+    <button
+      class="header__burger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label={content.burgerOpen}
+      data-open={content.burgerOpen}
+      data-close={content.burgerClose}
+      data-burger
+    >
+      <span></span>
+    </button>
+    <nav class="header__menu" id="site-menu" data-menu>
+      {content.menu.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="btn header__menu-btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
+    </nav>
+    <a class="btn btn--sm header__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
+  </div>
+</header>
+
+<a class="fab" href={site.telegram} target="_blank" rel="noopener" aria-label={content.fab} data-fab set:html={content.telegramIcon} />
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg-page);
+    transition: box-shadow var(--dur-fast);
+  }
+
+  .header__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--container);
+    height: var(--m-header-h);
+    margin: 0 auto;
+    padding: 0 var(--m-gutter);
+    transition: height var(--dur-fast);
+  }
+
+  .header__logo :global(svg) {
+    display: block;
+    width: var(--m-logo-w);
+    height: var(--m-logo-h);
+    transform-origin: left center;
+    transition: transform var(--dur-fast);
+  }
+
+  .header__burger {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--burger);
+    height: var(--burger);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .header__burger span,
+  .header__burger span::before,
+  .header__burger span::after {
+    display: block;
+    width: var(--burger-w);
+    height: var(--burger-line);
+    border-radius: var(--burger-line);
+    background: var(--color-accent);
+    transition: transform var(--dur-fast), opacity var(--dur-fast);
+  }
+
+  .header__burger span {
+    position: relative;
+  }
+
+  .header__burger span::before,
+  .header__burger span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .header__burger span::before {
+    top: calc(var(--burger-gap) * -1);
+  }
+
+  .header__burger span::after {
+    top: var(--burger-gap);
+  }
+
+  .header.is-open .header__burger span {
+    background: transparent;
+  }
+
+  .header.is-open .header__burger span::before {
+    transform: translateY(var(--burger-gap)) rotate(45deg);
+  }
+
+  .header.is-open .header__burger span::after {
+    transform: translateY(calc(var(--burger-gap) * -1)) rotate(-45deg);
+  }
+
+  .header__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: var(--m-menu-gap);
+    padding: var(--m-menu-pad);
+    background: var(--color-bg-page);
+    box-shadow: var(--shadow-header);
+    font: var(--fw-medium) var(--fs-m-menu) / var(--lh-menu) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .header.is-open .header__menu {
+    display: flex;
+  }
+
+  .header__menu a {
+    padding: var(--m-menu-item-pad);
+  }
+
+  .header__menu a:hover {
+    color: var(--color-accent);
+  }
+
+  .header__menu .header__menu-btn {
+    align-self: flex-start;
+    padding: 0 var(--btn-px);
+    color: var(--color-white);
+  }
+
+  .header__btn {
+    display: none;
+  }
+
+  .header.is-scrolled {
+    box-shadow: var(--shadow-header);
+  }
+
+  .fab {
+    position: fixed;
+    right: var(--fab-offset);
+    bottom: var(--fab-offset);
+    z-index: 9;
+    display: grid;
+    place-items: center;
+    width: var(--fab);
+    height: var(--fab);
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--fab-shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.6);
+    transition: opacity var(--dur-fast), transform var(--dur-fast), visibility var(--dur-fast);
+  }
+
+  .fab.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  .fab :global(svg) {
+    width: var(--fab-icon);
+    height: var(--fab-icon);
+  }
+
+  .fab :global(path) {
+    stroke: var(--color-white);
+  }
+
+  @media (min-width: 1200px) {
+    .header__inner {
+      height: var(--header-h);
+      padding: 0 var(--gutter);
+    }
+
+    .header__logo {
+      padding: 0 var(--logo-pad);
+    }
+
+    .header__logo :global(svg) {
+      width: var(--logo-w);
+      height: var(--logo-h);
+    }
+
+    .header__burger {
+      display: none;
+    }
+
+    .header__menu,
+    .header.is-open .header__menu {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      gap: var(--space-menu);
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      font-size: var(--fs-menu);
+    }
+
+    .header__menu a {
+      padding: 0;
+    }
+
+    .header__menu .header__menu-btn {
+      display: none;
+    }
+
+    .header__btn {
+      display: inline-flex;
+    }
+
+    .header.is-scrolled .header__inner {
+      height: var(--header-h-scrolled);
+    }
+
+    .header.is-scrolled .header__logo :global(svg) {
+      transform: scale(var(--logo-scale-scrolled));
+    }
+
+    .fab {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header,
+    .header__inner,
+    .header__logo :global(svg),
+    .header__burger span,
+    .header__burger span::before,
+    .header__burger span::after,
+    .fab {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const burger = header?.querySelector<HTMLButtonElement>('[data-burger]');
+  const menu = header?.querySelector<HTMLElement>('[data-menu]');
+  const fab = document.querySelector('[data-fab]');
+
+  if (header) {
+    ScrollTrigger.create({
+      start: 1,
+      end: 'max',
+      toggleClass: { targets: header, className: 'is-scrolled' },
+    });
+  }
+
+  if (header && burger && menu) {
+    const set = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? burger.dataset.close! : burger.dataset.open!);
+    };
+    burger.addEventListener('click', () => set(!header.classList.contains('is-open')));
+    menu.addEventListener('click', (e) => (e.target as Element).closest('a') && set(false));
+    addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  }
+
+  const hero = document.querySelector('.hero');
+  if (fab && hero) {
+    ScrollTrigger.create({
+      trigger: hero,
+      start: 'bottom top',
+      end: 'max',
+      toggleClass: { targets: fab, className: 'is-visible' },
+    });
+  }
+</script>

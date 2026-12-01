@@ -1,0 +1,12 @@
+<svg width="480" height="540" viewBox="0 0 480 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path data-thread d="M64 104C80 112 92 122 101 131C120.857 111.783 144.552 96.9824 170.532 87.5685C196.511 78.1547 224.188 74.3406 251.746 76.3765C279.303 78.4124 306.119 86.2523 330.433 99.3817C354.747 112.511 376.01 130.633 392.827 152.559C409.644 174.486 421.635 199.72 428.013 226.606C434.391 253.493 435.011 281.424 429.834 308.567C424.656 335.711 413.798 361.452 397.971 384.104C382.145 406.755 361.707 425.804 338 440C356 462 378 482 398 474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#D65978"/>
+<g data-ball>
+<path d="M422 497C435.807 497 447 485.807 447 472C447 458.193 435.807 447 422 447C408.193 447 397 458.193 397 472C397 485.807 408.193 497 422 497Z" fill="#D65978"/>
+<path d="M400 466C415 459 432 461 444 468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B8405F"/>
+<path d="M399 474C415 468 432 469 445 476" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B8405F"/>
+<path d="M402 483C417 477 432 478 442 484" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B8405F"/>
+<path d="M413 449C421 465 421 480 414 495" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B8405F"/>
+<path d="M426 448C434 464 434 480 427 496" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B8405F"/>
+<path d="M405 458C414 453 427 453 436 457" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#E98AA2"/>
+</g>
+</svg>

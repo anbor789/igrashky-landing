@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import content from '../content/block5a.js';
+---
+
+<section class="about" id={content.id} data-about>
+  <div class="about__art">
+    <div class="about__spot"></div>
+    <Image class="about__photo" src={content.photo.src} alt={content.photo.alt} width={360} densities={[1, 2]} />
+    <div class="about__thread" aria-hidden="true" set:html={content.thread} />
+  </div>
+  <div class="about__text">
+    <h2 class="h2">{content.title}</h2>
+    {content.paragraphs.map((p) => <p>{p}</p>)}
+    <p class="about__signature">{content.signature}</p>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    align-items: center;
+    gap: var(--b5a-gap);
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--gutter);
+  }
+
+  .about__art {
+    position: relative;
+    flex: none;
+    width: var(--b5a-art-w);
+    height: var(--b5a-art-h);
+  }
+
+  .about__spot {
+    position: absolute;
+    left: var(--b5a-spot-x);
+    top: var(--b5a-spot-y);
+    width: var(--b5a-spot-w);
+    height: var(--b5a-spot-h);
+    border-radius: 50%;
+    background: var(--color-bg-pink);
+  }
+
+  .about__photo {
+    position: absolute;
+    left: var(--b5a-photo-x);
+    top: var(--b5a-photo-y);
+    width: var(--b5a-photo);
+    height: var(--b5a-photo);
+  }
+
+  .about__thread,
+  .about__thread :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--b5a-text-gap);
+  }
+
+  .about__text p {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-body) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .about__text .about__signature {
+    align-self: flex-start;
+    font: var(--fw-regular) var(--fs-signature) / normal var(--font-script);
+    color: var(--color-accent);
+    transform: rotate(var(--signature-rotate));
+  }
+  @media (max-width: 1023px) {
+    .about {
+      flex-direction: column;
+      gap: var(--b5-gap);
+    }
+
+    .about__art {
+      zoom: var(--m-about-zoom);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-about]');
+  const thread = section?.querySelector<SVGPathElement>('[data-thread]');
+  const ball = section?.querySelector('[data-ball]');
+
+  if (section && thread && ball && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const len = thread.getTotalLength() + 1;
+    gsap.set(thread, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.set(ball, { opacity: 0, transformOrigin: '50% 50%' });
+
+    const tl = gsap
+      .timeline({ paused: true })
+      .to(thread, { strokeDashoffset: 0, duration: 2, ease: 'power1.inOut' })
+      .fromTo(ball, { opacity: 0, scale: 0.4, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.2');
+
+    ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });
+  }
+</script>

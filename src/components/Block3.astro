@@ -1,0 +1,343 @@
+---
+import { Image } from 'astro:assets';
+import content from '../content/block3.js';
+---
+
+<section class="cats" id={content.id}>
+  <h2 class="h2">{content.title}</h2>
+  <ul class="cats__grid">
+    {
+      content.cards.map((card) => (
+        <li>
+          <Image src={card.photo} alt={card.alt} width={310} densities={[1, 2]} />
+          <p>{card.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="cats__fit" data-cats-fit>
+    <div class="cats__stage" data-cats-stage>
+      {
+        content.cards.map((card, i) => (
+          <div class="cats__card" style={`--i: ${i}`} data-cats-card>
+            <Image src={card.photo} alt={card.alt} width={310} densities={[1, 2]} />
+          </div>
+        ))
+      }
+      <svg class="cats__world" aria-hidden="true">
+        <defs>
+          <clipPath id="cats-thread-clip"><rect data-cats-thread-rect x="-100" y="0" width="0" height="100%"></rect></clipPath>
+        </defs>
+        <path class="cats__thread" data-cats-thread clip-path="url(#cats-thread-clip)"></path>
+        <g data-cats-stitches></g>
+        <g class="cats__ball" data-cats-ball>
+          <g data-cats-spin>
+            <circle r="36" class="cats__ball-body"></circle>
+            <g class="cats__ball-dark">
+              <path d="M-33 -10 C -10 -20, 15 -18, 33 -6"></path>
+              <path d="M-35 2 C -10 -8, 15 -6, 35 6"></path>
+              <path d="M-31 15 C -8 5, 15 7, 30 18"></path>
+              <path d="M-14 -33 C -2 -10, -2 12, -12 33"></path>
+              <path d="M6 -35 C 18 -12, 18 12, 8 35"></path>
+            </g>
+            <g class="cats__ball-light">
+              <path d="M-26 -22 C -12 -30, 8 -30, 22 -24"></path>
+              <path d="M20 22 C 10 30, -8 32, -22 26"></path>
+            </g>
+          </g>
+        </g>
+      </svg>
+      {
+        content.cards.map((card, i) => (
+          <p class="cats__label" style={`--i: ${i}`} data-cats-label>
+            {[...card.label].map((ch) => <span>{ch}</span>)}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--h2-gap);
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: var(--block-pad-y) var(--gutter);
+  }
+
+  .cats__fit {
+    width: 100%;
+    max-width: calc(var(--cards-w) * var(--cards-scale));
+    margin: 0 auto;
+  }
+
+  .cats__stage {
+    position: relative;
+    width: var(--cards-w);
+    height: var(--cards-h);
+    transform-origin: 0 0;
+  }
+
+  .cats__card {
+    position: absolute;
+    top: 0;
+    left: calc(var(--i) * (var(--card-w) + var(--card-gap)));
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background: var(--color-placeholder);
+  }
+
+  .cats__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cats__label {
+    position: absolute;
+    top: var(--card-label-top);
+    left: calc(var(--i) * (var(--card-w) + var(--card-gap)));
+    width: var(--card-w);
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    font: var(--fw-regular) var(--fs-h3) / var(--lh-h3) var(--font-display);
+    color: var(--color-accent);
+  }
+
+  .cats__label span {
+    display: inline-block;
+  }
+
+  .cats__world {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .cats__thread {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  .cats__ball {
+    opacity: 0;
+  }
+
+  .cats__ball-body {
+    fill: var(--color-accent);
+  }
+
+  .cats__ball-dark,
+  .cats__ball-light {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .cats__ball-dark {
+    stroke: var(--color-accent-dark);
+    stroke-width: 2.2;
+  }
+
+  .cats__ball-light {
+    stroke: var(--color-accent-light);
+    stroke-width: 1.6;
+  }
+
+  .cats__world :global(.cats__stitch) {
+    font: var(--fw-regular) var(--fs-h3) var(--font-display);
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 3;
+    stroke-linecap: round;
+  }
+  .cats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--m-grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cats__grid img {
+    width: 100%;
+    aspect-ratio: 310 / 507;
+    object-fit: cover;
+    border-radius: var(--card-radius);
+  }
+
+  .cats__grid p {
+    margin: var(--space-text) 0 0;
+    text-align: center;
+    font: var(--fw-regular) var(--m-card-label) / var(--lh-h3) var(--font-display);
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 767px) {
+    .cats__fit {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cats__grid {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const fit = document.querySelector<HTMLElement>('[data-cats-fit]');
+  const stage = document.querySelector<HTMLElement>('[data-cats-stage]');
+
+  if (fit && stage) {
+    const css = getComputedStyle(stage);
+    const v = (name: string) => parseFloat(css.getPropertyValue(name));
+    const W = v('--card-w');
+    const GAP = v('--card-gap');
+    const STAGE_W = v('--cards-w');
+    const STAGE_H = v('--cards-h');
+    const SCALE = v('--cards-scale');
+    const LABEL_TOP = v('--card-label-top');
+    const BASE = LABEL_TOP + 33;
+    const LINE = 604;
+    const R = 30;
+    const START = -100;
+    const END = 4 * W + 3 * GAP + 40;
+    const BALL_END = 4 * W + 3 * GAP - 31;
+    const BALL_END_SCALE = 0.55;
+
+    const cards = [...stage.querySelectorAll<HTMLElement>('[data-cats-card]')];
+    const labels = [...stage.querySelectorAll<HTMLElement>('[data-cats-label]')];
+    const world = stage.querySelector('svg')!;
+    world.setAttribute('viewBox', `0 0 ${STAGE_W} ${STAGE_H}`);
+
+    const thread = stage.querySelector('[data-cats-thread]')!;
+    let d = `M ${START} ${LINE}`;
+    for (let x = START; x <= END; x += 16) {
+      d += ` L ${x} ${(LINE + Math.sin(x / 37) * 2.5 + Math.sin(x / 11)).toFixed(1)}`;
+    }
+    thread.setAttribute('d', d);
+
+    const fitStage = () => {
+      const k = Math.min(SCALE, fit.clientWidth / STAGE_W);
+      stage.style.transform = `scale(${k})`;
+      fit.style.height = `${STAGE_H * k}px`;
+    };
+    addEventListener('resize', fitStage);
+    fitStage();
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const threadRect = stage.querySelector('[data-cats-thread-rect]')!;
+
+    if (reduced) {
+      threadRect.setAttribute('width', String(BALL_END - START));
+      const ball = stage.querySelector<SVGGElement>('[data-cats-ball]')!;
+      ball.setAttribute('transform', `translate(${BALL_END} ${LINE - R * BALL_END_SCALE}) scale(${BALL_END_SCALE})`);
+      ball.style.opacity = '1';
+    } else {
+      const NS = 'http://www.w3.org/2000/svg';
+      const stitchGroup = stage.querySelector('[data-cats-stitches]')!;
+      const stitches = labels.map((label, i) => {
+        const clip = document.createElementNS(NS, 'clipPath');
+        clip.id = `cats-lc${i}`;
+        const rect = document.createElementNS(NS, 'rect');
+        rect.setAttribute('x', String(i * (W + GAP)));
+        rect.setAttribute('y', String(LABEL_TOP - 1));
+        rect.setAttribute('width', '0');
+        rect.setAttribute('height', '70');
+        clip.appendChild(rect);
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('class', 'cats__stitch');
+        text.setAttribute('x', String(i * (W + GAP) + W / 2));
+        text.setAttribute('y', String(BASE));
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('clip-path', `url(#cats-lc${i})`);
+        text.textContent = label.textContent;
+        stitchGroup.append(clip, text);
+        return { rect, text, label, letters: [...label.querySelectorAll('span')], done: false };
+      });
+
+      const ball = stage.querySelector('[data-cats-ball]')!;
+      const spin = stage.querySelector('[data-cats-spin]')!;
+      const pos = { x: START, s: 1 };
+
+      const place = () => {
+        ball.setAttribute('transform', `translate(${pos.x} ${LINE - R * pos.s}) scale(${pos.s})`);
+        spin.setAttribute('transform', `rotate(${(pos.x / R) * 57.3})`);
+        threadRect.setAttribute('width', String(Math.max(0, pos.x - START)));
+        cards.forEach((card, i) => {
+          const left = i * (W + GAP);
+          const p = Math.min(1, Math.max(0, (pos.x - left) / (BALL_END - 3 * W - 3 * GAP)));
+          card.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+          const s = stitches[i];
+          s.rect.setAttribute('width', String(Math.max(0, Math.min(W, pos.x - left - R * 0.3))));
+          if (p >= 1 && !s.done) {
+            s.done = true;
+            alive(i);
+          }
+        });
+      };
+
+      const alive = (i: number) => {
+        const s = stitches[i];
+        gsap.to(s.label, { opacity: 1, duration: 0.35 });
+        gsap.to(s.text, { opacity: 0, duration: 0.35, delay: 0.3 });
+        gsap.to(s.letters, {
+          y: -5,
+          duration: 0.5,
+          ease: 'sine.inOut',
+          stagger: { each: 0.09, repeat: -1, yoyo: true },
+          delay: 0.4,
+        });
+        gsap.fromTo(
+          cards[i],
+          { rotation: 0, transformOrigin: '50% 100%' },
+          {
+            rotation: [1.4, -1.2, 1.1, -1.5][i],
+            duration: [2.6, 3.1, 2.8, 3.4][i],
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+          },
+        );
+      };
+
+      gsap.set(labels, { opacity: 0 });
+      gsap.set(ball, { opacity: 1 });
+      place();
+
+      ScrollTrigger.create({
+        trigger: stage,
+        start: 'top 40%',
+        once: true,
+        onEnter: () => {
+          gsap.to(pos, {
+            x: BALL_END,
+            s: BALL_END_SCALE,
+            duration: 3.5,
+            ease: 'power1.inOut',
+            onUpdate: place,
+          });
+        },
+      });
+    }
+  }
+</script>

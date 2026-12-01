@@ -1,0 +1,282 @@
+:root {
+  /* Кольори */
+  --color-accent: #d65978;
+  --color-bg-page: #f8f8f8;
+  --color-bg-pink: #fdf0f4;
+  --color-bg-blue: #eef5fc;
+  --color-text: #242424;
+  --color-text-muted: #484848;
+  --color-text-soft: #707070;
+  --color-sunbeam: #ffe6b8;
+  --color-accent-dark: #b8405f;
+  --color-accent-light: #e98aa2;
+  --color-placeholder: #dddddd;
+  --color-white: #ffffff;
+  --shadow-header: 0 4px 16px rgb(36 36 36 / 0.08);
+
+  /* Шрифти */
+  --font-text: 'Rubik', system-ui, sans-serif;
+  --font-display: 'Rubik Bubbles', 'Rubik', system-ui, sans-serif;
+  --font-script: 'Marck Script', cursive;
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  --fs-h1: 100px;
+  --fs-h2: 64px;
+  --fs-lead: 28px;
+  --fs-h3: 34px;
+  --fs-body: 18px;
+  --fs-small: 16px;
+  --fs-title-sm: 20px;
+  --fs-signature: 36px;
+  --fs-menu: 16px;
+  --fs-btn: 18px;
+  --fs-btn-sm: 16px;
+
+  --lh-tight: 1;
+  --lh-btn: 1.2;
+  --lh-lead: 1.3;
+  --lh-h3: 1.2;
+  --lh-body: 1.6;
+  --lh-text: 1.5;
+  --lh-menu: 1.4;
+
+  /* Мобільні розміри блоків */
+  --fs-m-h2: 34px;
+  --fs-t-h2: 48px;
+  --m-card-label: 22px;
+  --m-grid-gap: 16px;
+  --m-about-zoom: 0.66;
+  --m-toy-w: min(72vw, 280px);
+  --m-toy-h: calc(var(--m-toy-w) * 1.35);
+  --m-stage-h: calc(var(--m-toy-h) + 140px);
+  --m-dialog-pad: 24px;
+  --m-b7-icon: 64px;
+  --m-b7-img-h: 220px;
+  --m-b9-icon: 72px;
+  --fs-m-thanks: 30px;
+  --m-b10-logo-w: 160px;
+  --m-b10-logo-h: 81px;
+
+  /* Сітка і відступи */
+  --container: 1440px;
+  --gutter: 16px;
+  --space-section: 48px;
+  --space-menu: 30px;
+  --space-text: 16px;
+
+  /* Панелі */
+  --panel-inset: 15px;
+  --radius-panel: 30px;
+
+  /* Кнопки */
+  --btn-h: 56px;
+  --btn-h-sm: 48px;
+  --btn-px: 32px;
+  --btn-px-sm: 24px;
+  --radius-btn: 40px;
+
+  /* Шапка */
+  --header-h: 90px;
+  --header-h-scrolled: 68px;
+  --logo-w: 178px;
+  --logo-h: 90px;
+  --logo-pad: 12px;
+  --logo-scale-scrolled: 0.75;
+
+  /* Мобільна шапка */
+  --m-header-h: 64px;
+  --m-logo-w: 110px;
+  --m-logo-h: 56px;
+  --m-gutter: 16px;
+  --burger: 44px;
+  --burger-line: 2px;
+  --burger-w: 24px;
+  --burger-gap: 7px;
+  --m-menu-gap: 4px;
+  --m-menu-pad: 8px 16px 20px;
+  --m-menu-item-pad: 12px 0;
+  --fs-m-menu: 18px;
+  --fab: 56px;
+  --fab-icon: 28px;
+  --fab-offset: 16px;
+  --fab-shadow: 0 8px 20px rgb(214 89 120 / 0.35);
+
+  /* Мобільний Hero */
+  --m-hero-pad: 28px 20px 24px;
+  --fs-m-h1: 44px;
+  --fs-t-h1: 64px;
+  --fs-m-lead: 20px;
+  --m-hero-img-w: 240px;
+  --m-hero-img-h: 317px;
+
+  /* Hero */
+  --hero-h: 570px;
+  --hero-pad-left: 45px;
+  --hero-pad-right: 100px;
+  --hero-text-w: 820px;
+  --hero-text-pad: 20px;
+  --hero-img-w: 327px;
+  --hero-img-h: 432px;
+
+  /* Блок 03 */
+  --block-pad-y: 30px;
+  --h2-gap: 19px;
+  --cards-w: 1420px;
+  --cards-h: 640px;
+  --card-w: 310px;
+  --card-h: 507px;
+  --card-gap: 60px;
+  --card-radius: 150px;
+  --card-label-top: 521px;
+  --cards-scale: 0.72;
+
+  /* Блок 04 */
+  --panel-pad: 24px;
+  --partner-opacity: 0.55;
+
+  /* Блок 05 */
+  --b5-gap: 40px;
+  --b5-steps-w: 459px;
+  --b5-steps-gap: 32px;
+  --b5-item-gap: 20px;
+  --b5-icon: 56px;
+  --b5-icon-lg: 64px;
+  --b5-house-w: 403px;
+  --b5-house-h: 523px;
+  --b5-benefit-w: 332px;
+  --b5-benefit-text-gap: 10px;
+
+  /* Блок 05а */
+  --b5a-gap: 80px;
+  --b5a-art-w: 480px;
+  --b5a-art-h: 540px;
+  --b5a-spot-w: 420px;
+  --b5a-spot-h: 400px;
+  --b5a-spot-x: 40px;
+  --b5a-spot-y: 82px;
+  --b5a-photo: 360px;
+  --b5a-photo-x: 60px;
+  --b5a-photo-y: 90px;
+  --b5a-text-gap: 20px;
+  --signature-rotate: 4deg;
+
+  /* Блок 06 */
+  --b6-gap: 20px;
+  --b6-stage-h: 520px;
+  --b6-toy-w: 253px;
+  --b6-toy-h: 341px;
+  --b6-toy-gap: 18px;
+  --b6-toy-radius: 22px;
+  --b6-toy-shadow: 0 16px 28px rgb(61 31 41 / 0.16);
+  --fs-hint: 15px;
+  --fs-caption: 14px;
+  --b6-caption-pad: 10px;
+  --b6-perspective: 1200px;
+  --b6-tilt: -7deg;
+  --b6-turn: 6deg;
+  --b6-toy-turn: 0deg;
+  --b6-lift: 60px;
+  --b6-hover-scale: 1.06;
+  --color-pill-bg: #fbe6ec;
+  --fs-pill: 14px;
+  --pill-pad: 4px 12px;
+  --pill-radius: 20px;
+  --close-inset: 14px;
+  --dialog-w: 900px;
+  --dialog-h: 450px;
+  --dialog-radius: 28px;
+  --dialog-pad: 44px;
+  --dialog-gap: 14px;
+  --dialog-shadow: 0 30px 80px rgb(41 10 20 / 0.3);
+  --dialog-veil: rgb(36 36 36 / 0.35);
+  --dialog-blur: 8px;
+  --order-w: 520px;
+  --order-pad: 44px;
+  --order-gap: 12px;
+  --fs-dialog-name: 42px;
+  --fs-dialog-text: 17px;
+  --fs-price: 26px;
+  --close-size: 44px;
+  --fs-close: 26px;
+
+  /* Блок 07 */
+  --b7-gap: 40px;
+  --b7-cols-gap: 30px;
+  --b7-text-gap: 30px;
+  --b7-icons-gap: 28px;
+  --b7-icon: 96px;
+  --b7-text-w: 504px;
+  --b7-img-w: 756px;
+  --b7-img-h: 328px;
+
+  /* Блок 08 */
+  --b8-gap: 40px;
+  --b8-cards-gap: 24px;
+  --b8-bubble-pad: 20px 24px;
+  --b8-bubble-radius: 24px 24px 24px 6px;
+  --b8-bubble-shadow: 0 6px 18px rgb(36 36 36 / 0.07);
+  --b8-bubble-gap: 10px;
+  --b8-avatar: 40px;
+  --b8-reaction: 34px;
+  --b8-stagger: 36px;
+  --fs-review: 17px;
+  --fs-review-note: 14px;
+  --fs-reaction: 18px;
+
+  /* Блок 09 */
+  --b9-pad: 40px 75px;
+  --b9-banner-pad: 32px 40px;
+  --b9-banner-h: 238px;
+  --b9-gap: 57px;
+  --b9-icon: 100px;
+  --b9-text-gap: 10px;
+  --b9-q-stroke: 2.6;
+  --b9-form-w: 440px;
+  --b9-form-gap: 12px;
+  --field-h: 48px;
+  --field-pad: 0 18px;
+  --field-radius: 16px;
+  --field-area-h: 96px;
+  --field-border: #f3c9d5;
+  --fs-field: 16px;
+
+  /* Блок 10 */
+  --b10-pad: 84px 60px 28px;
+  --b10-gap: 36px;
+  --b10-thanks-gap: 18px;
+  --b10-bear: 125px;
+  --fs-thanks: 48px;
+  --b10-btn-w: 300px;
+  --b10-logo-w: 227px;
+  --b10-logo-h: 115px;
+  --b10-icons-gap: 20px;
+  --b10-icon: 40px;
+  --b10-thread-top: 34px;
+  --b10-thread-right: 100px;
+  --b10-ball-top: 6px;
+  --b10-ball-right: 64px;
+  --b10-ball: 40px;
+  --color-line: #d5e2ee;
+  --fs-copy: 14px;
+
+  /* Кнопка-блиск */
+  --color-shine: #ec8ea6;
+  --dur-shine: 3.6s;
+
+  /* Курсори */
+  --cursor-arrow: url('../assets/cursors/arrow.svg') 5 3, auto;
+  --cursor-wand: url('../assets/cursors/wand.svg') 10 10, pointer;
+
+  /* Анімація */
+  --dur-fast: 0.3s;
+  --dur-sunbeam: 5s;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 75px;
+    --space-section: 72px;
+    --panel-pad: 60px;
+  }
+}

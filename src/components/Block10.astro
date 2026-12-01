@@ -1,0 +1,229 @@
+---
+import content from '../content/block10.js';
+import header from '../content/block1.js';
+import site from '../content/site.js';
+---
+
+<footer class="foot" id={content.id}>
+  <div class="foot__panel">
+    <span class="foot__thread" aria-hidden="true" set:html={content.thread} />
+    <span class="foot__ball" aria-hidden="true" set:html={content.ball} />
+
+    <div class="foot__thanks">
+      <span class="foot__bear" role="img" aria-label={content.bearLabel} data-bear set:html={content.bear} />
+      <h2 class="foot__title">{content.title}</h2>
+      <a class="btn btn--shine foot__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
+    </div>
+
+    <div class="foot__row">
+      <a class="foot__logo" href={header.homeHref} aria-label={header.logo.alt} set:html={header.logo.svg} />
+      <nav class="foot__menu">
+        {header.menu.map((m) => <a href={m.href}>{m.label}</a>)}
+      </nav>
+      <ul class="foot__contacts">
+        {
+          content.contacts.map((c) => (
+            <li>
+              <a href={c.href} target={c.local ? undefined : '_blank'} rel={c.local ? undefined : 'noopener'} aria-label={c.label} set:html={c.icon} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <hr class="foot__line" />
+    <p class="foot__copy">{content.copy}</p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    max-width: var(--container);
+    margin: var(--space-section) auto var(--panel-inset);
+    padding: 0 var(--panel-inset);
+  }
+
+  .foot__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--b10-gap);
+    padding: var(--b10-pad);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg-blue);
+  }
+
+  .foot__thread {
+    position: absolute;
+    top: var(--b10-thread-top);
+    left: var(--panel-pad);
+    right: var(--b10-thread-right);
+    overflow: hidden;
+  }
+
+  .foot__thread :global(svg) {
+    display: block;
+  }
+
+  .foot__ball {
+    position: absolute;
+    top: var(--b10-ball-top);
+    right: var(--b10-ball-right);
+    width: var(--b10-ball);
+    height: var(--b10-ball);
+  }
+
+  .foot__thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--b10-thanks-gap);
+  }
+
+  .foot__bear,
+  .foot__bear :global(svg) {
+    display: block;
+    width: var(--b10-bear);
+    height: var(--b10-bear);
+    overflow: visible;
+  }
+
+  .foot__bear :global([data-arm]) {
+    transform-box: view-box;
+    transform-origin: 77.4px 73.6px;
+    animation: wave 3.2s ease-in-out infinite;
+  }
+
+  .foot__bear :global([data-swish]) {
+    animation: swish 3.2s ease-in-out infinite;
+  }
+
+  .foot__title {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-thanks) / var(--lh-h3) var(--font-display);
+    color: var(--color-accent);
+  }
+
+  .foot__btn {
+    width: var(--b10-btn-w);
+  }
+
+  .foot__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .foot__logo :global(svg) {
+    display: block;
+    width: var(--b10-logo-w);
+    height: var(--b10-logo-h);
+  }
+
+  .foot__menu {
+    display: flex;
+    gap: var(--space-menu);
+    font: var(--fw-medium) var(--fs-menu) / var(--lh-menu) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .foot__menu a {
+    transition: color var(--dur-fast);
+  }
+
+  .foot__menu a:hover {
+    color: var(--color-accent);
+  }
+
+  .foot__contacts {
+    display: flex;
+    gap: var(--b10-icons-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .foot__contacts a,
+  .foot__contacts :global(svg) {
+    display: block;
+    width: var(--b10-icon);
+    height: var(--b10-icon);
+  }
+
+  .foot__contacts a {
+    transition: transform var(--dur-fast);
+  }
+
+  .foot__contacts a:hover {
+    transform: scale(1.1);
+  }
+
+  .foot__line {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--color-line);
+  }
+
+  .foot__copy {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-copy) / var(--lh-body) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .foot__panel {
+      padding: var(--b10-pad);
+      padding-left: var(--panel-pad);
+      padding-right: var(--panel-pad);
+    }
+
+    .foot__title {
+      font-size: var(--fs-m-thanks);
+      text-align: center;
+    }
+
+    .foot__btn {
+      width: 100%;
+      max-width: var(--b10-btn-w);
+    }
+
+    .foot__row {
+      flex-direction: column;
+      gap: var(--b10-gap);
+    }
+
+    .foot__logo :global(svg) {
+      width: var(--m-b10-logo-w);
+      height: var(--m-b10-logo-h);
+    }
+
+    .foot__menu {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--m-grid-gap) var(--space-menu);
+    }
+
+    .foot__copy {
+      text-align: center;
+    }
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0); }
+    10%, 30%, 50% { transform: rotate(-22deg); }
+    20%, 40% { transform: rotate(14deg); }
+  }
+
+  @keyframes swish {
+    0%, 62%, 100% { opacity: 0; }
+    8%, 52% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foot__bear :global([data-arm]),
+    .foot__bear :global([data-swish]) {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import '../styles/variables.css';
+import '../styles/global.css';
+import site from '../content/site.js';
+
+const base = (process.env.URL || site.url).replace(/\/$/, '');
+const share = site.share;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:url" content={base + '/'} />
+    <meta property="og:title" content={share.title} />
+    <meta property="og:description" content={share.description} />
+    <meta property="og:image" content={base + share.image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={share.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={share.title} />
+    <meta name="twitter:description" content={share.description} />
+    <meta name="twitter:image" content={base + share.image} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Rubik+Bubbles&family=Rubik:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito&family=Pacifico&text=%D0%B0%D1%87%D0%BA%D0%BE%D0%BC%D1%80%D1%96%D1%97%D0%B5%D0%B3%D1%88%D0%B8i&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>
