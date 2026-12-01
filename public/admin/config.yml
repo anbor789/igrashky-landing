@@ -12,7 +12,7 @@ site_url: https://igrashky-landing.netlify.app
 display_url: https://igrashky-landing.netlify.app
 
 media_folder: src/assets/toys
-public_folder: src/assets/toys
+public_folder: /toys
 
 collections:
   - name: toys
