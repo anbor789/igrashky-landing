@@ -1,4 +1,5 @@
 import logo from '../assets/header/logo.svg?raw';
+import telegram from '../assets/block10/telegram.svg?raw';
 
 export default {
   logo: {
@@ -6,6 +7,7 @@ export default {
     alt: 'Гачкомрії — екоіграшки',
   },
   homeHref: '#top',
+  telegramIcon: telegram,
   menu: [
     { label: 'Іграшки', href: '#toys' },
     { label: 'Популярні', href: '#popular' },
@@ -16,4 +18,7 @@ export default {
     { label: 'Контакти', href: '#contacts' },
   ],
   button: 'Замовити в Telegram',
+  burgerOpen: 'Відкрити меню',
+  burgerClose: 'Закрити меню',
+  fab: 'Написати в Telegram',
 };

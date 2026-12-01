@@ -26,28 +26,53 @@ import content from '../content/block2.js';
   }
 
   .hero__panel {
-    display: grid;
-    grid-template-columns: minmax(0, var(--hero-text-w)) var(--hero-img-w);
-    gap: var(--space-text);
-    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    height: var(--hero-h);
-    padding: 0 var(--hero-pad-right) 0 var(--hero-pad-left);
+    gap: var(--space-text);
+    padding: var(--m-hero-pad);
     border-radius: var(--radius-panel);
     background: var(--color-bg-pink);
+    text-align: center;
   }
 
   .hero__text {
     display: flex;
     flex-direction: column;
     gap: var(--space-text);
-    padding: var(--hero-text-pad);
   }
 
   .hero__title {
     margin: 0;
-    font: var(--fw-regular) var(--fs-h1) / var(--lh-tight) var(--font-display);
+    font: var(--fw-regular) var(--fs-m-h1) / var(--lh-tight) var(--font-display);
     color: var(--color-accent);
+  }
+
+  @media (min-width: 768px) {
+    .hero__title {
+      font-size: var(--fs-t-h1);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__panel {
+      display: grid;
+      grid-template-columns: minmax(0, var(--hero-text-w)) var(--hero-img-w);
+      justify-content: space-between;
+      height: var(--hero-h);
+      padding: 0 var(--hero-pad-right) 0 var(--hero-pad-left);
+      text-align: left;
+    }
+
+    .hero__text {
+      padding: var(--hero-text-pad);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .hero__title {
+      font-size: var(--fs-h1);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -78,14 +103,25 @@ import content from '../content/block2.js';
 
   .hero__lead {
     margin: 0;
-    font: var(--fw-medium) var(--fs-lead) / var(--lh-lead) var(--font-text);
+    font: var(--fw-medium) var(--fs-m-lead) / var(--lh-lead) var(--font-text);
     color: var(--color-text-soft);
   }
 
   .hero__bear {
     position: relative;
-    width: var(--hero-img-w);
-    height: var(--hero-img-h);
+    width: var(--m-hero-img-w);
+    height: var(--m-hero-img-h);
+  }
+
+  @media (min-width: 1024px) {
+    .hero__lead {
+      font-size: var(--fs-lead);
+    }
+
+    .hero__bear {
+      width: var(--hero-img-w);
+      height: var(--hero-img-h);
+    }
   }
 
   .hero__photo,

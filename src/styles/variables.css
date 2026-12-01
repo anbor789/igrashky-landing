@@ -67,6 +67,32 @@
   --logo-pad: 12px;
   --logo-scale-scrolled: 0.75;
 
+  /* Мобільна шапка */
+  --m-header-h: 64px;
+  --m-logo-w: 110px;
+  --m-logo-h: 56px;
+  --m-gutter: 16px;
+  --burger: 44px;
+  --burger-line: 2px;
+  --burger-w: 24px;
+  --burger-gap: 7px;
+  --m-menu-gap: 4px;
+  --m-menu-pad: 8px 16px 20px;
+  --m-menu-item-pad: 12px 0;
+  --fs-m-menu: 18px;
+  --fab: 56px;
+  --fab-icon: 28px;
+  --fab-offset: 16px;
+  --fab-shadow: 0 8px 20px rgb(214 89 120 / 0.35);
+
+  /* Мобільний Hero */
+  --m-hero-pad: 28px 20px 24px;
+  --fs-m-h1: 44px;
+  --fs-t-h1: 64px;
+  --fs-m-lead: 20px;
+  --m-hero-img-w: 240px;
+  --m-hero-img-h: 317px;
+
   /* Hero */
   --hero-h: 570px;
   --hero-pad-left: 45px;
