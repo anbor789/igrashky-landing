@@ -387,17 +387,39 @@ const copies = [0, 1, 2];
 
     let byPointer = false;
     const fields = card.querySelectorAll<HTMLElement>('[data-f]');
-    const open = (i: number) => {
+    const big = toys.map((t: { src: string; srcset: string }) => {
+      const im = new Image();
+      im.decoding = 'async';
+      return () => {
+        if (!im.src) {
+          im.srcset = t.srcset;
+          im.src = t.src;
+        }
+        return im;
+      };
+    });
+    addEventListener('load', () => setTimeout(() => big.forEach((b: () => HTMLImageElement) => b()), 1500));
+
+    const open = (i: number, thumb = '') => {
       const t = toys[i];
       fields.forEach((f) => {
         const k = f.dataset.f!;
         if (k === 'photo') {
           const img = f as HTMLImageElement;
-          img.style.opacity = '0';
-          img.srcset = t.srcset;
-          img.src = t.src;
+          const pre = big[i]();
           img.alt = t.name;
-          img.decode().catch(() => {}).finally(() => (img.style.opacity = ''));
+          img.dataset.i = String(i);
+          const full = () => {
+            if (img.dataset.i !== String(i)) return;
+            img.srcset = t.srcset;
+            img.src = t.src;
+          };
+          if (pre.complete && pre.naturalWidth) full();
+          else {
+            img.srcset = '';
+            img.src = thumb || t.src;
+            pre.decode().then(full, full);
+          }
         } else {
           f.textContent = t[k];
           f.hidden = !t[k];
@@ -417,7 +439,7 @@ const copies = [0, 1, 2];
         return;
       }
       byPointer = e.detail > 0;
-      open(Number(btn.dataset.toy));
+      open(Number(btn.dataset.toy), btn.querySelector('img')?.currentSrc);
     });
 
     card.addEventListener('click', (e) => {
