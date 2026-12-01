@@ -1,0 +1,102 @@
+{
+  "toys": [
+    {
+      "name": "Брязкальце «Зайчик»",
+      "category": "Найменшим",
+      "text": "Для найменших. З екологічно чистих матеріалів.",
+      "price": 100,
+      "photo": "/src/assets/toys/zaichyk.jpg"
+    },
+    {
+      "name": "Ведмежа Умка",
+      "category": "Найменшим",
+      "text": "Чудовий подарунок для малюків.",
+      "price": 500,
+      "photo": "/src/assets/toys/umka.jpg"
+    },
+    {
+      "name": "Зайка «Кекс»",
+      "category": "Допитливим",
+      "text": "Іграшка-трансформер.",
+      "price": 1500,
+      "photo": "/src/assets/toys/keks.jpg"
+    },
+    {
+      "name": "Лялька Оля",
+      "category": "Допитливим",
+      "text": "Лялька висотою 20 см.",
+      "price": 1000,
+      "photo": "/src/assets/toys/olia.jpg"
+    },
+    {
+      "name": "Мишеня Олеся",
+      "category": "Допитливим",
+      "text": "Маленька іграшка для маленького серця.",
+      "price": 200,
+      "photo": "/src/assets/toys/olesia.jpg"
+    },
+    {
+      "name": "Заєць Степан",
+      "category": "Допитливим",
+      "text": "Іграшка 25 см. Зі знімним одягом.",
+      "price": 500,
+      "photo": "/src/assets/toys/stepan.jpg"
+    },
+    {
+      "name": "Українка",
+      "category": "Естетам",
+      "text": "Інтер’єрна іграшка, зв’язана гачком. Висота 25 см. Стоїть на підставці.",
+      "price": 2000,
+      "photo": "/src/assets/toys/ukrainka.jpg"
+    },
+    {
+      "name": "Кравець Хаим",
+      "category": "Естетам",
+      "text": "Інтер’єрна лялька.",
+      "price": 2000,
+      "photo": "/src/assets/toys/kravets.jpg"
+    },
+    {
+      "name": "Мавпочка на шторі",
+      "category": "Естетам",
+      "text": "Іграшка для оздоблення дитячої кімнати.",
+      "price": 350,
+      "photo": "/src/assets/toys/mavpochka.jpg"
+    },
+    {
+      "name": "Корова Ух",
+      "category": "Естетам",
+      "text": "Гумористична іграшка для інтер’єру. Підійде як подарунок дорослому.",
+      "price": 500,
+      "photo": "/src/assets/toys/korova.jpg"
+    },
+    {
+      "name": "Рукожоп",
+      "category": "Естетам",
+      "text": "Гумористична іграшка, декор, подарунок.",
+      "price": 700,
+      "photo": "/src/assets/toys/rukozhop.jpg"
+    },
+    {
+      "name": "Святий Миколай",
+      "category": "Естетам",
+      "text": "Інтер’єрна лялька для душі.",
+      "price": 500,
+      "photo": "/src/assets/toys/mykolai.jpg"
+    },
+    {
+      "name": "Собачка Тоя",
+      "category": "Естетам",
+      "text": "Інтер’єрна лялька для душі.",
+      "price": 500,
+      "photo": "/src/assets/toys/toia.jpg"
+    },
+    {
+      "name": "Лялька Світлана",
+      "category": "Естетам",
+      "text": "Інтер’єрна лялька для душі.",
+      "price": 500,
+      "photo": "/src/assets/toys/svitlana.jpg"
+    }
+  ]
+}
