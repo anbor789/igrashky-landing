@@ -13,10 +13,6 @@ display_url: https://igrashky-landing.netlify.app
 
 media_folder: src/assets/toys
 public_folder: /src/assets/toys
-media_library:
-  name: default
-  config:
-    max_file_size: 2097152
 
 collections:
   - name: toys
@@ -60,4 +56,6 @@ collections:
                 label: Фото
                 widget: image
                 choose_url: false
+                media_library:
+                  max_file_size: 2097152
                 hint: 'Квадратне, не менше 900×900 пікселів, JPG, до 2 МБ. Назва файлу латиницею, наприклад zaichyk.jpg.'
