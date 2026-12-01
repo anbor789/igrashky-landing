@@ -50,3 +50,9 @@ a {
     scroll-behavior: auto;
   }
 }
+
+.h2 {
+  margin: 0;
+  font: var(--fw-regular) var(--fs-h2) / var(--lh-tight) var(--font-display);
+  color: var(--color-accent);
+}

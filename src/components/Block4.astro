@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import content from '../content/block4.js';
+---
+
+<section class="partners">
+  <div class="partners__panel">
+    <h2 class="h2 partners__title">{content.title}</h2>
+    {
+      content.partners.map((p) => (
+        <Image
+          class="partners__logo"
+          src={p.src}
+          alt={p.alt}
+          width={p.w}
+          height={p.h}
+          densities={[1, 2]}
+          style={`width: ${p.w}px; height: ${p.h}px`}
+        />
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .partners {
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--panel-inset);
+  }
+
+  .partners__panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--panel-pad);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg-blue);
+  }
+
+  .partners__title {
+    white-space: nowrap;
+  }
+
+  .partners__logo {
+    object-fit: contain;
+    opacity: var(--partner-opacity);
+  }
+</style>
