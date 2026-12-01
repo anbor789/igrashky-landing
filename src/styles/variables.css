@@ -80,6 +80,7 @@
   --card-gap: 17px;
   --card-radius: 150px;
   --card-label-top: 521px;
+  --cards-scale: 0.72;
 
   /* Блок 04 */
   --panel-pad: 60px;

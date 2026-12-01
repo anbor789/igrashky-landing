@@ -60,7 +60,8 @@ import content from '../content/block3.js';
 
   .cats__fit {
     width: 100%;
-    max-width: var(--cards-w);
+    max-width: calc(var(--cards-w) * var(--cards-scale));
+    margin: 0 auto;
   }
 
   .cats__stage {
@@ -169,6 +170,7 @@ import content from '../content/block3.js';
     const GAP = v('--card-gap');
     const STAGE_W = v('--cards-w');
     const STAGE_H = v('--cards-h');
+    const SCALE = v('--cards-scale');
     const LABEL_TOP = v('--card-label-top');
     const BASE = LABEL_TOP + 33;
     const LINE = 604;
@@ -189,7 +191,7 @@ import content from '../content/block3.js';
     thread.setAttribute('d', d);
 
     const fitStage = () => {
-      const k = Math.min(1, fit.clientWidth / STAGE_W);
+      const k = Math.min(SCALE, fit.clientWidth / STAGE_W);
       stage.style.transform = `scale(${k})`;
       fit.style.height = `${STAGE_H * k}px`;
     };
@@ -275,7 +277,7 @@ import content from '../content/block3.js';
 
       ScrollTrigger.create({
         trigger: stage,
-        start: 'top 75%',
+        start: 'top 40%',
         once: true,
         onEnter: () => {
           gsap
