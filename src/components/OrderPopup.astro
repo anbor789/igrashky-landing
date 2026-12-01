@@ -35,6 +35,8 @@ const f = content.form;
 
   .order-pop::backdrop {
     background: var(--dialog-veil);
+    -webkit-backdrop-filter: blur(var(--dialog-blur));
+    backdrop-filter: blur(var(--dialog-blur));
   }
 
   .order-pop__form {

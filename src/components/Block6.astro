@@ -208,6 +208,8 @@ const copies = [0, 1, 2];
 
   .card::backdrop {
     background: var(--dialog-veil);
+    -webkit-backdrop-filter: blur(var(--dialog-blur));
+    backdrop-filter: blur(var(--dialog-blur));
   }
 
   .card__photo {

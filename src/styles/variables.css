@@ -189,7 +189,8 @@
   --dialog-pad: 44px;
   --dialog-gap: 14px;
   --dialog-shadow: 0 30px 80px rgb(41 10 20 / 0.3);
-  --dialog-veil: rgb(36 36 36 / 0.45);
+  --dialog-veil: rgb(36 36 36 / 0.35);
+  --dialog-blur: 8px;
   --order-w: 520px;
   --order-pad: 44px;
   --order-gap: 12px;
