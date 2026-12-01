@@ -1,8 +1,8 @@
-import logo from '../assets/header/logo.png';
+import logo from '../assets/header/logo.svg?raw';
 
 export default {
   logo: {
-    src: logo,
+    svg: logo,
     alt: 'Гачкомрії — екоіграшки',
   },
   homeHref: '#top',
