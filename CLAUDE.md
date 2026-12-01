@@ -47,7 +47,7 @@
 
 ## Як верстати наступний блок
 1. Figma: `get_metadata` сторінки «Головна» (0:1) → знайти фрейм блоку → `get_design_context` тільки цього фрейму.
-2. Зображення: figma.com з хмари заблоковано. Фото брати з `/mnt/project-files/igrashky/`, якщо там є той самий файл (звірити пропорції). Векторне/лого — `use_figma` → `node.screenshot({scale: 3})` (PNG, білий фон прибрати) або `exportAsync({format:'SVG_STRING'})`. Класти в `src/assets/<блок>/`.
+2. Зображення: figma.com з хмари заблоковано. Фото брати з `/mnt/project-files/igrashky/`, якщо там є той самий файл (звірити пропорції). Векторне/лого — `use_figma` → `node.screenshot({scale: 3})` (PNG уже з прозорим фоном, не обробляти) або `exportAsync({format:'SVG_STRING'})`. Класти в `src/assets/<блок>/`.
 3. Тексти і посилання на зображення — `src/content/blockN.js`. Посилання, яких ще немає, — заглушка з `TODO`.
 4. Компонент `src/components/BlockN.astro`: розміри, кольори, шрифти — тільки `var(--...)` з `variables.css`. `<Image>` з `densities` для ретини.
 5. Анімація — GSAP у `<script>` компонента; без руху при `prefers-reduced-motion`.
