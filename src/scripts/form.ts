@@ -44,10 +44,30 @@ export const report = (form: HTMLFormElement, status: HTMLElement, err: string) 
   status.replaceChildren(b, ' ', err);
 };
 
+const PREFIX = '+380 ';
+const local = (s: string) => s.replace(/\D/g, '').replace(/^380/, '').replace(/^380/, '').replace(/^0/, '').slice(0, 9);
+const mask = (d: string) =>
+  PREFIX + [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(' ');
+
+const maskPhone = (el: HTMLInputElement, e: InputEvent) => {
+  let d = local(el.value);
+  if (e.inputType === 'deleteContentBackward' && d === el.dataset.digits) d = d.slice(0, -1);
+  el.dataset.digits = d;
+  el.value = mask(d);
+};
+
 export const watch = (form: HTMLFormElement, status: HTMLElement) => {
+  const phone = field(form, 'phone');
+  phone.addEventListener('focus', () => {
+    if (!phone.value) phone.value = PREFIX;
+  });
+  phone.addEventListener('blur', () => {
+    if (!local(phone.value)) phone.value = '';
+  });
+  form.addEventListener('reset', () => (phone.dataset.digits = ''));
   form.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
-    if (el.name === 'phone') el.value = el.value.replace(/[^\d+\s()-]/g, '');
+    if (el.name === 'phone') maskPhone(el, e as InputEvent);
     if (el.name === 'email') el.value = el.value.replace(/\s/g, '');
     const pair = el.name === 'phone' || el.name === 'email' ? ['phone', 'email'] : [el.name];
     pair.forEach((n) => field(form, n)?.removeAttribute('aria-invalid'));
