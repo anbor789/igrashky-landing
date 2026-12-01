@@ -17,8 +17,8 @@ export default async (req) => {
   const email = clean(data.email, 120);
   const message = clean(data.message, 2000);
   const toy = clean(data.toy, 120);
-  const phoneOk = !phone || /^\+?[\d\s()-]{10,20}$/.test(phone);
-  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  const phoneOk = !phone || (/^\+?[\d\s()-]+$/.test(phone) && /^(?:380|0)[1-9]\d{8}$/.test(phone.replace(/\D/g, '')));
+  const emailOk = !email || /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(email);
   if (!name || !message || !(phone || email) || !phoneOk || !emailOk) return new Response('Bad request', { status: 400 });
 
   const token = process.env.TELEGRAM_BOT_TOKEN;

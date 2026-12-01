@@ -232,7 +232,7 @@ const e = f.errors;
 
   if (form && status && btn) {
     const label = btn.textContent;
-    watch(form);
+    watch(form, status);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = check(form);

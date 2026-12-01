@@ -232,7 +232,7 @@ const e = f.errors;
       if (e.target === pop || (e.target as Element).closest('[data-close]')) pop.close();
     });
 
-    watch(form);
+    watch(form, status);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = check(form);
