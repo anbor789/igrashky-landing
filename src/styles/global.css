@@ -135,4 +135,16 @@ button,
 label,
 summary {
   cursor: var(--cursor-arrow);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus:not(:focus-visible),
+dialog:focus {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }

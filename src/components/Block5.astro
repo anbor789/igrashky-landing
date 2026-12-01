@@ -172,12 +172,20 @@ import content from '../content/block5.js';
     );
     gsap.set(house, { opacity: 0, y: 24 });
 
-    const tl = gsap.timeline({ paused: true });
-    tl.to(house, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0);
-    icons.forEach((icon, i) =>
-      tl.to(shapes(icon), { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut', stagger: 0.04 }, 0.2 + i * 0.25),
-    );
-
-    ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });
+    if (matchMedia('(max-width: 1023px)').matches) {
+      const show = (el: Element | null, play: () => void) =>
+        el && ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: play });
+      show(house, () => gsap.to(house, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }));
+      icons.forEach((icon) =>
+        show(icon, () => gsap.to(shapes(icon), { strokeDashoffset: 0, duration: 0.5, ease: 'power1.out', stagger: 0.02 })),
+      );
+    } else {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(house, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0);
+      icons.forEach((icon, i) =>
+        tl.to(shapes(icon), { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut', stagger: 0.04 }, 0.2 + i * 0.25),
+      );
+      ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });
+    }
   }
 </script>

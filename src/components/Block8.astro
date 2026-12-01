@@ -10,7 +10,7 @@ import content from '../content/block8.js';
         content.reviews.map((r) => (
           <li class="msg" data-msg>
             <div class="msg__head">
-              <span class="msg__avatar" aria-hidden="true">{r.name[0]}</span>
+              <span class={`msg__avatar msg__avatar--${r.kid}`} aria-hidden="true" set:html={r.icon} />
               <span class="msg__who">
                 <b>{r.name}</b>
                 <span>{r.note}</span>
@@ -90,8 +90,17 @@ import content from '../content/block8.js';
     height: var(--b8-avatar);
     border-radius: 50%;
     background: var(--color-pill-bg);
-    font: var(--fw-medium) var(--fs-title-sm) / 1 var(--font-text);
     color: var(--color-accent);
+  }
+
+  .msg__avatar--boy {
+    background: var(--color-boy-bg);
+    color: var(--color-boy);
+  }
+
+  .msg__avatar :global(svg) {
+    width: var(--b8-avatar-icon);
+    height: var(--b8-avatar-icon);
   }
 
   .msg__who {

@@ -13,17 +13,20 @@ export default async (req) => {
   if (data.website) return Response.json({ ok: true });
 
   const name = clean(data.name, 80);
-  const contact = clean(data.contact, 120);
+  const phone = clean(data.phone, 20);
+  const email = clean(data.email, 120);
   const message = clean(data.message, 2000);
   const toy = clean(data.toy, 120);
-  if (!name || !contact || !message) return new Response('Bad request', { status: 400 });
+  const phoneOk = !phone || /^\+?[\d\s()-]{10,20}$/.test(phone);
+  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  if (!name || !message || !(phone || email) || !phoneOk || !emailOk) return new Response('Bad request', { status: 400 });
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return new Response('Not configured', { status: 500 });
 
   const head = toy ? `🧸 Нове замовлення з сайту\n\nІграшка: ${toy}\n` : '🧸 Нове повідомлення з сайту\n\n';
-  const text = `${head}Ім’я: ${name}\nКонтакт: ${contact}\n\n${message}`;
+  const text = `${head}Ім’я: ${name}\n${phone ? `Телефон: ${phone}\n` : ''}${email ? `Email: ${email}\n` : ''}\n${message}`;
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

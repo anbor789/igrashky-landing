@@ -1,5 +1,8 @@
 ---
 import content from '../content/block9.js';
+
+const f = content.form;
+const e = f.errors;
 ---
 
 <section class="ask" id={content.id}>
@@ -10,13 +13,17 @@ import content from '../content/block9.js';
       <h2 class="h2">{content.title}</h2>
       <p>{content.lead}</p>
     </div>
-    <form class="ask__form" action={content.form.endpoint} method="post" data-form>
+    <form class="ask__form" action={f.endpoint} method="post" novalidate data-form data-err-name={e.name} data-err-contact={e.contact} data-err-phone={e.phone} data-err-email={e.email} data-err-message={e.message}>
       <input class="ask__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <input class="ask__field" type="text" name="name" placeholder={content.form.name} aria-label={content.form.name} maxlength="80" required />
-      <input class="ask__field" type="text" name="contact" placeholder={content.form.contact} aria-label={content.form.contact} maxlength="120" required />
-      <textarea class="ask__field ask__field--area" name="message" placeholder={content.form.message} aria-label={content.form.message} maxlength="2000" required></textarea>
-      <button class="btn ask__btn" type="submit" data-sending={content.form.sending}>{content.form.submit}</button>
-      <p class="ask__status" role="status" data-status data-ok={content.form.ok} data-error={content.form.error}></p>
+      <div class="ask__row">
+        <input class="ask__field" type="text" name="name" placeholder={f.name} aria-label={f.name} autocomplete="name" maxlength="80" />
+        <input class="ask__field" type="tel" name="phone" placeholder={f.phone} aria-label={f.phone} autocomplete="tel" inputmode="tel" maxlength="20" />
+      </div>
+      <input class="ask__field" type="email" name="email" placeholder={f.email} aria-label={f.email} autocomplete="email" maxlength="120" />
+      <p class="ask__hint">{f.hint}</p>
+      <textarea class="ask__field ask__field--area" name="message" placeholder={f.message} aria-label={f.message} maxlength="2000"></textarea>
+      <button class="btn ask__btn" type="submit" data-sending={f.sending}>{f.submit}</button>
+      <p class="ask__status" role="status" data-status data-ok={f.ok} data-error={f.error}></p>
     </form>
   </div>
 </section>
@@ -115,6 +122,26 @@ import content from '../content/block9.js';
     border-color: var(--color-accent);
   }
 
+  .ask__field[aria-invalid='true'] {
+    border-color: var(--field-error);
+  }
+
+  .ask__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--b9-form-gap);
+  }
+
+  .ask__row .ask__field {
+    min-width: 0;
+  }
+
+  .ask__hint {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-field-hint) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
   .ask__field--area {
     height: var(--field-area-h);
     padding-top: var(--b9-form-gap);
@@ -138,6 +165,10 @@ import content from '../content/block9.js';
 
   .ask__status:empty {
     display: none;
+  }
+
+  .ask__status[data-state='error'] {
+    color: var(--field-error);
   }
 
   .ask__text p {
@@ -169,10 +200,16 @@ import content from '../content/block9.js';
       width: 100%;
       margin-left: 0;
     }
+
+    .ask__btn {
+      align-self: stretch;
+    }
   }
 </style>
 
 <script>
+  import { check, watch } from '../scripts/form';
+
   const NS = 'http://www.w3.org/2000/svg';
   const banner = document.querySelector<HTMLElement>('[data-ask]');
   const fx = banner?.querySelector<SVGSVGElement>('[data-fx]');
@@ -183,8 +220,13 @@ import content from '../content/block9.js';
 
   if (form && status && btn) {
     const label = btn.textContent;
+    watch(form);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const err = check(form);
+      status.textContent = err;
+      status.dataset.state = err ? 'error' : '';
+      if (err) return;
       btn.disabled = true;
       btn.textContent = btn.dataset.sending!;
       status.textContent = '';
@@ -199,6 +241,7 @@ import content from '../content/block9.js';
         status.textContent = status.dataset.ok!;
       } catch {
         status.textContent = status.dataset.error!;
+        status.dataset.state = 'error';
       }
       btn.disabled = false;
       btn.textContent = label;
