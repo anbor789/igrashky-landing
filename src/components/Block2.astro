@@ -50,10 +50,36 @@ import content from '../content/block2.js';
     color: var(--color-accent);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title {
+      background: linear-gradient(
+          110deg,
+          var(--color-accent) 40%,
+          var(--color-sunbeam) 50%,
+          var(--color-accent) 60%
+        )
+        0 0 / 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sunbeam var(--dur-sunbeam) ease-in-out infinite;
+    }
+  }
+
+  @keyframes sunbeam {
+    0% {
+      background-position: 100% 0;
+    }
+    50%,
+    100% {
+      background-position: 0 0;
+    }
+  }
+
   .hero__lead {
     margin: 0;
     font: var(--fw-medium) var(--fs-lead) / var(--lh-lead) var(--font-text);
-    color: var(--color-text);
+    color: var(--color-text-soft);
   }
 
   .hero__bear {

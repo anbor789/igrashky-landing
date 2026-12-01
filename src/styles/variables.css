@@ -6,6 +6,8 @@
   --color-bg-blue: #eef5fc;
   --color-text: #242424;
   --color-text-muted: #484848;
+  --color-text-soft: #707070;
+  --color-sunbeam: #ffe6b8;
   --color-white: #ffffff;
   --shadow-header: 0 4px 16px rgb(36 36 36 / 0.08);
 
@@ -65,4 +67,5 @@
 
   /* Анімація */
   --dur-fast: 0.3s;
+  --dur-sunbeam: 5s;
 }
