@@ -76,7 +76,7 @@ const copies = [0, 1, 2];
     perspective: var(--b6-perspective);
     perspective-origin: 50% 40%;
     touch-action: pan-y;
-    cursor: grab;
+    cursor: var(--cursor-wand);
     user-select: none;
   }
 
@@ -102,7 +102,7 @@ const copies = [0, 1, 2];
   }
 
   .popular__scene.is-dragging {
-    cursor: grabbing;
+    cursor: var(--cursor-wand);
   }
 
   .popular__plane {
@@ -128,7 +128,7 @@ const copies = [0, 1, 2];
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
+    cursor: var(--cursor-wand);
     pointer-events: auto;
     transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn));
     transform-style: preserve-3d;
@@ -248,7 +248,7 @@ const copies = [0, 1, 2];
     background: var(--color-white);
     font: var(--fw-regular) var(--fs-close) / 1 var(--font-text);
     color: var(--color-text);
-    cursor: pointer;
+    cursor: var(--cursor-arrow);
   }
 </style>
 

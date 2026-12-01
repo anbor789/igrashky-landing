@@ -10,6 +10,7 @@ html {
 
 body {
   margin: 0;
+  cursor: var(--cursor-arrow);
   background: var(--color-bg-page);
   color: var(--color-text);
   font-family: var(--font-text);
@@ -106,4 +107,11 @@ a {
   .btn--shine::after {
     animation: none;
   }
+}
+
+a,
+button,
+label,
+summary {
+  cursor: var(--cursor-arrow);
 }

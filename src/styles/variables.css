@@ -167,6 +167,10 @@
   --color-shine: #ec8ea6;
   --dur-shine: 3.6s;
 
+  /* Курсори */
+  --cursor-arrow: url('../assets/cursors/arrow.svg') 5 3, auto;
+  --cursor-wand: url('../assets/cursors/wand.svg') 10 10, pointer;
+
   /* Анімація */
   --dur-fast: 0.3s;
   --dur-sunbeam: 5s;
