@@ -13,6 +13,7 @@ export default {
     { label: 'Про мене', href: '#about' },
     { label: 'Відгуки', href: '#reviews' },
     { label: 'На замовлення', href: '#order' },
+    { label: 'Контакти', href: '#contacts' },
   ],
   button: 'Замовити в Telegram',
 };

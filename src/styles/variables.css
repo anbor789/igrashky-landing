@@ -177,6 +177,34 @@
   --fs-review-note: 14px;
   --fs-reaction: 18px;
 
+  /* Блок 09 */
+  --b9-pad: 40px 75px;
+  --b9-banner-pad: 32px 40px;
+  --b9-banner-h: 238px;
+  --b9-gap: 57px;
+  --b9-icon: 100px;
+  --b9-text-gap: 10px;
+  --b9-q-stroke: 2.6;
+
+  /* Блок 10 */
+  --b10-pad: 84px 60px 28px;
+  --b10-gap: 36px;
+  --b10-thanks-gap: 18px;
+  --b10-bear: 125px;
+  --fs-thanks: 48px;
+  --b10-btn-w: 300px;
+  --b10-logo-w: 227px;
+  --b10-logo-h: 115px;
+  --b10-icons-gap: 20px;
+  --b10-icon: 40px;
+  --b10-thread-top: 34px;
+  --b10-thread-right: 100px;
+  --b10-ball-top: 6px;
+  --b10-ball-right: 64px;
+  --b10-ball: 40px;
+  --color-line: #d5e2ee;
+  --fs-copy: 14px;
+
   /* Кнопка-блиск */
   --color-shine: #ec8ea6;
   --dur-shine: 3.6s;

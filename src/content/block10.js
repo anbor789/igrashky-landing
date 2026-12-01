@@ -1,0 +1,23 @@
+import bear from '../assets/block10/vedmezha.svg?raw';
+import thread from '../assets/block10/nytka.svg?raw';
+import ball from '../assets/block10/klubok.svg?raw';
+import telegram from '../assets/block10/telegram.svg?raw';
+import email from '../assets/block10/email.svg?raw';
+import instagram from '../assets/block10/instagram.svg?raw';
+import site from './site.js';
+
+export default {
+  id: 'contacts',
+  bear,
+  bearLabel: 'Ведмежа махає лапкою',
+  thread,
+  ball,
+  title: 'Дякую, що зазирнули!',
+  button: 'Написати в Telegram',
+  contacts: [
+    { label: 'Telegram', href: site.telegram, icon: telegram },
+    { label: 'Email', href: site.email, icon: email },
+    { label: 'Instagram', href: site.instagram, icon: instagram },
+  ],
+  copy: '© 2026 · Політика конфіденційності',
+};
