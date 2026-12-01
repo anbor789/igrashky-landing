@@ -12,8 +12,6 @@ import content from '../content/block2.js';
     <div class="hero__bear" data-hero-bear>
       <div class="hero__photo" data-hero-photo>
         <Image src={content.photo.src} alt={content.photo.alt} width={327} densities={[1, 2]} loading="eager" />
-        <Image class="hero__paw hero__paw--l" src={content.paws.left} alt="" width={327} densities={[1, 2]} loading="eager" data-paw-l />
-        <Image class="hero__paw hero__paw--r" src={content.paws.right} alt="" width={327} densities={[1, 2]} loading="eager" data-paw-r />
       </div>
       <div class="hero__sketch" data-hero-sketch aria-hidden="true" set:html={content.sketch} />
     </div>
@@ -106,19 +104,6 @@ import content from '../content/block2.js';
     object-fit: cover;
   }
 
-  .hero__photo :global(.hero__paw) {
-    position: absolute;
-    inset: 0;
-  }
-
-  .hero__photo :global(.hero__paw--l) {
-    transform-origin: var(--paw-l-origin);
-  }
-
-  .hero__photo :global(.hero__paw--r) {
-    transform-origin: var(--paw-r-origin);
-  }
-
   .hero__sketch :global(svg) {
     width: 100%;
     height: 100%;
@@ -165,16 +150,15 @@ import content from '../content/block2.js';
       { opacity: 1, clipPath: 'circle(75% at 50% 55%)', duration: 1.3, ease: 'power2.inOut' },
       t + 0.3,
     )
-      .to(sketch, { opacity: 0, duration: 1 }, '<0.5');
-
-    const pawL = photo.querySelector('[data-paw-l]');
-    const pawR = photo.querySelector('[data-paw-r]');
-    const wave = gsap.timeline({ repeat: -1, repeatDelay: 1.6, paused: true });
-    wave
-      .to(pawR, { rotation: -14, duration: 0.45, ease: 'power2.out' })
-      .to(pawL, { rotation: 5, duration: 0.45, ease: 'power2.out' }, '<')
-      .to(pawR, { rotation: -6, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 5 })
-      .to([pawR, pawL], { rotation: 0, duration: 0.5, ease: 'power2.inOut' });
-    tl.add(() => wave.play());
+      .to(sketch, { opacity: 0, duration: 1 }, '<0.5')
+      .to(photo, { rotation: -1.5, duration: 0.8, ease: 'sine.out' })
+      .to(photo, {
+        rotation: 1.5,
+        duration: 1.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        repeatDelay: 0.4,
+      });
   }
 </script>
