@@ -72,10 +72,30 @@ const copies = [0, 1, 2];
     overflow: hidden;
     perspective: var(--b6-perspective);
     perspective-origin: 50% 40%;
-    mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     touch-action: pan-y;
     cursor: grab;
     user-select: none;
+  }
+
+  .popular__scene::before,
+  .popular__scene::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 8%;
+    pointer-events: none;
+  }
+
+  .popular__scene::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-bg-blue), transparent);
+  }
+
+  .popular__scene::after {
+    right: 0;
+    background: linear-gradient(-90deg, var(--color-bg-blue), transparent);
   }
 
   .popular__scene.is-dragging {
@@ -87,12 +107,11 @@ const copies = [0, 1, 2];
     top: 50%;
     left: 0;
     transform: translateY(-50%) rotateZ(var(--b6-tilt)) rotateY(var(--b6-turn));
-    transform-style: preserve-3d;
   }
 
   .popular__track {
     display: flex;
-    transform-style: preserve-3d;
+    perspective: var(--b6-perspective);
   }
 
   .popular__toy {
@@ -235,6 +254,7 @@ const copies = [0, 1, 2];
     };
     build();
     addEventListener('resize', build);
+    addEventListener('load', build);
 
     const speed = (s: number) => gsap.to(loop, { timeScale: s, duration: 0.5, overwrite: true });
     scene.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && speed(0.15));
