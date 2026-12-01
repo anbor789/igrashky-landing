@@ -36,7 +36,10 @@ const copies = [0, 1, 2];
         </div>
       </div>
     </div>
-    <p class="popular__hint">{content.hint}</p>
+    <p class="popular__hint">
+      <span class="popular__hint-mouse">{content.hint}</span>
+      <span class="popular__hint-touch">{content.hintTouch}</span>
+    </p>
   </div>
 
   <dialog class="card" data-card aria-labelledby="card-name">
@@ -171,6 +174,20 @@ const copies = [0, 1, 2];
     text-align: center;
     font: var(--fw-regular) var(--fs-hint) / var(--lh-text) var(--font-text);
     color: var(--color-text-muted);
+  }
+
+  .popular__hint-touch {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .popular__hint-mouse {
+      display: none;
+    }
+
+    .popular__hint-touch {
+      display: inline;
+    }
   }
 
   .card {
