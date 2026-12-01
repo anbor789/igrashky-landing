@@ -36,6 +36,14 @@ export const check = (form: HTMLFormElement) => {
   return bad.length ? form.dataset[bad[0][1]]! : '';
 };
 
+export const report = (form: HTMLFormElement, status: HTMLElement, err: string) => {
+  status.dataset.state = err ? 'error' : '';
+  if (!err) return (status.textContent = '');
+  const b = document.createElement('b');
+  b.textContent = form.dataset.errTitle!;
+  status.replaceChildren(b, ' ', err);
+};
+
 export const watch = (form: HTMLFormElement, status: HTMLElement) => {
   form.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
