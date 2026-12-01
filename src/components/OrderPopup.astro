@@ -159,11 +159,17 @@ const f = content.form;
     const label = btn.textContent;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let filled = '';
+
     const open = (toy: string) => {
       toyInput.value = toy;
       toyName.textContent = toy;
       toyLine.hidden = !toy;
-      if (toy && !msg.value.trim()) msg.value = msg.dataset.tpl!.replace('{toy}', toy);
+      const text = msg.value.trim();
+      if (!text || text === filled) {
+        filled = toy ? msg.dataset.tpl!.replace('{toy}', toy) : '';
+        msg.value = filled;
+      }
       status.textContent = '';
       pop.showModal();
       if (!still) gsap.fromTo(pop, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' });
@@ -196,6 +202,7 @@ const f = content.form;
         });
         if (!res.ok) throw new Error();
         form.reset();
+        filled = '';
         status.textContent = status.dataset.ok!;
       } catch {
         status.textContent = status.dataset.error!;

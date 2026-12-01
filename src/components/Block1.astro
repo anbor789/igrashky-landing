@@ -20,6 +20,7 @@ import site from '../content/site.js';
     </button>
     <nav class="header__menu" id="site-menu" data-menu>
       {content.menu.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="btn header__menu-btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
     </nav>
     <a class="btn btn--sm header__btn" href={site.telegram} target="_blank" rel="noopener" data-order-open>{content.button}</a>
   </div>
@@ -136,6 +137,12 @@ import site from '../content/site.js';
     color: var(--color-accent);
   }
 
+  .header__menu .header__menu-btn {
+    align-self: flex-start;
+    padding: 0 var(--btn-px);
+    color: var(--color-white);
+  }
+
   .header__btn {
     display: none;
   }
@@ -210,6 +217,10 @@ import site from '../content/site.js';
 
     .header__menu a {
       padding: 0;
+    }
+
+    .header__menu .header__menu-btn {
+      display: none;
     }
 
     .header__btn {
