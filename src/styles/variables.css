@@ -121,8 +121,8 @@
   /* Блок 06 */
   --b6-gap: 20px;
   --b6-stage-h: 520px;
-  --b6-toy-w: 230px;
-  --b6-toy-h: 310px;
+  --b6-toy-w: 253px;
+  --b6-toy-h: 341px;
   --b6-toy-gap: 18px;
   --b6-toy-radius: 22px;
   --b6-toy-shadow: 0 16px 28px rgb(61 31 41 / 0.16);
@@ -130,7 +130,7 @@
   --b6-perspective: 1200px;
   --b6-tilt: -7deg;
   --b6-turn: 6deg;
-  --b6-toy-turn: 12deg;
+  --b6-toy-turn: 0deg;
   --b6-lift: 60px;
   --b6-hover-scale: 1.06;
   --color-pill-bg: #fbe6ec;

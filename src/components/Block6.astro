@@ -26,7 +26,7 @@ const copies = [0, 1, 2];
               content.toys.map((t, i) => (
                 <button class="popular__toy" type="button" data-toy={i} aria-label={t.name} tabindex={c === 1 ? 0 : -1} aria-hidden={c !== 1 ? 'true' : undefined}>
                   <span class="popular__face">
-                    <Image src={t.photo} alt="" width={230} densities={[1, 2]} loading="eager" draggable="false" />
+                    <Image src={t.photo} alt="" width={253} densities={[1, 2]} loading="eager" draggable="false" />
                   </span>
                 </button>
               )),
