@@ -160,6 +160,8 @@
   --b5a-photo-y: 90px;
   --b5a-text-gap: 20px;
   --signature-rotate: 4deg;
+  --m-b5a-trim-top: -64px;
+  --m-b5a-trim-bottom: -40px;
 
   /* Блок 06 */
   --b6-gap: 20px;
@@ -217,7 +219,10 @@
   --b8-bubble-radius: 24px 24px 24px 6px;
   --b8-bubble-shadow: 0 6px 18px rgb(36 36 36 / 0.07);
   --b8-bubble-gap: 10px;
-  --b8-avatar: 40px;
+  --b8-avatar: 44px;
+  --b8-avatar-icon: 34px;
+  --color-boy: #3d6ea5;
+  --color-boy-bg: #dce9f7;
   --b8-reaction: 34px;
   --b8-stagger: 36px;
   --fs-review: 17px;
@@ -239,6 +244,10 @@
   --field-radius: 16px;
   --field-area-h: 96px;
   --field-border: #f3c9d5;
+  --field-error: #c62f4f;
+  --fs-field-hint: 13px;
+  --focus-ring: 2px solid var(--color-accent-dark);
+  --focus-offset: 3px;
   --fs-field: 16px;
 
   /* Блок 10 */
