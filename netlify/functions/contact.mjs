@@ -10,7 +10,7 @@ export default async (req) => {
     return new Response('Bad request', { status: 400 });
   }
 
-  if (data.website) return Response.json({ ok: true });
+  if (data.b9_hp) return Response.json({ ok: true });
 
   const name = clean(data.name, 80);
   const contact = clean(data.contact, 120);
