@@ -386,9 +386,12 @@ const copies = [0, 1, 2];
       fields.forEach((f) => {
         const k = f.dataset.f!;
         if (k === 'photo') {
-          (f as HTMLImageElement).src = t.src;
-          (f as HTMLImageElement).srcset = t.srcset;
-          (f as HTMLImageElement).alt = t.name;
+          const img = f as HTMLImageElement;
+          img.style.opacity = '0';
+          img.srcset = t.srcset;
+          img.src = t.src;
+          img.alt = t.name;
+          img.decode().catch(() => {}).finally(() => (img.style.opacity = ''));
         } else {
           f.textContent = t[k];
           f.hidden = !t[k];
