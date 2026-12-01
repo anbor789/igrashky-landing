@@ -15,7 +15,7 @@ import site from '../content/site.js';
       <a class="btn btn--shine order__btn" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
     </div>
     <div class="order__art">
-      <Image class="order__photo" src={content.photo.src} alt={content.photo.alt} width={756} densities={[1, 2]} />
+      <Image class="order__photo" src={content.photo.src} alt={content.photo.alt} width={756} />
     </div>
   </div>
 </section>
@@ -32,7 +32,7 @@ import site from '../content/site.js';
 
   .order__cols {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     gap: var(--b7-cols-gap);
   }
 
@@ -72,6 +72,7 @@ import site from '../content/site.js';
     position: relative;
     flex: none;
     width: var(--b7-img-w);
+    height: var(--b7-img-h);
   }
 
   .order__art :global(.order__photo) {

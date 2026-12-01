@@ -127,6 +127,8 @@
   --b6-toy-radius: 22px;
   --b6-toy-shadow: 0 16px 28px rgb(61 31 41 / 0.16);
   --fs-hint: 15px;
+  --fs-caption: 14px;
+  --b6-caption-pad: 10px;
   --b6-perspective: 1200px;
   --b6-tilt: -7deg;
   --b6-turn: 6deg;
@@ -159,6 +161,7 @@
   --b7-icon: 96px;
   --b7-text-w: 504px;
   --b7-img-w: 756px;
+  --b7-img-h: 328px;
 
   /* Кнопка-блиск */
   --color-shine: #ec8ea6;

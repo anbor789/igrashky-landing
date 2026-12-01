@@ -27,6 +27,7 @@ const copies = [0, 1, 2];
                 <button class="popular__toy" type="button" data-toy={i} aria-label={t.name} tabindex={c === 1 ? 0 : -1} aria-hidden={c !== 1 ? 'true' : undefined}>
                   <span class="popular__face">
                     <Image src={t.photo} alt="" width={253} densities={[1, 2]} loading="eager" draggable="false" />
+                    <span class="popular__name">{t.name}</span>
                   </span>
                 </button>
               )),
@@ -134,7 +135,8 @@ const copies = [0, 1, 2];
   }
 
   .popular__face {
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     height: 100%;
     border-radius: var(--b6-toy-radius);
@@ -151,9 +153,17 @@ const copies = [0, 1, 2];
   }
 
   .popular__face :global(img) {
+    flex: 1;
     width: 100%;
-    height: 100%;
+    min-height: 0;
     object-fit: cover;
+  }
+
+  .popular__name {
+    padding: var(--b6-caption-pad);
+    text-align: center;
+    font: var(--fw-regular) var(--fs-caption) / var(--lh-text) var(--font-text);
+    color: var(--color-text-soft);
   }
 
   .popular__hint {
