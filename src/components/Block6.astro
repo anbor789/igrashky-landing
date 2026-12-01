@@ -150,9 +150,14 @@ const copies = [0, 1, 2];
     transition: transform var(--dur-fast);
   }
 
-  .popular__toy:hover .popular__face,
   .popular__toy:focus-visible .popular__face {
     transform: translateZ(var(--b6-lift)) scale(var(--b6-hover-scale));
+  }
+
+  @media (hover: hover) {
+    .popular__toy:hover .popular__face {
+      transform: translateZ(var(--b6-lift)) scale(var(--b6-hover-scale));
+    }
   }
 
   .popular__toy:focus-visible {
@@ -380,6 +385,7 @@ const copies = [0, 1, 2];
     addEventListener('pointerup', up);
     addEventListener('pointercancel', up);
 
+    let byPointer = false;
     const fields = card.querySelectorAll<HTMLElement>('[data-f]');
     const open = (i: number) => {
       const t = toys[i];
@@ -410,6 +416,7 @@ const copies = [0, 1, 2];
         e.preventDefault();
         return;
       }
+      byPointer = e.detail > 0;
       open(Number(btn.dataset.toy));
     });
 
@@ -417,6 +424,7 @@ const copies = [0, 1, 2];
       if (e.target === card || (e.target as Element).closest('[data-close]')) card.close();
     });
     card.addEventListener('close', () => {
+      if (byPointer) (document.activeElement as HTMLElement | null)?.blur();
       if (!still) loop.play();
     });
   }
