@@ -111,6 +111,7 @@ const copies = [0, 1, 2];
     left: 0;
     transform: translateY(-50%) rotateZ(var(--b6-tilt)) rotateY(var(--b6-turn));
     transform-style: preserve-3d;
+    pointer-events: none;
   }
 
   .popular__track {
@@ -127,6 +128,7 @@ const copies = [0, 1, 2];
     border: 0;
     background: none;
     cursor: pointer;
+    pointer-events: auto;
     transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn));
     transform-style: preserve-3d;
   }
