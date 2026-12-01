@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import content from '../content/block7.js';
+import site from '../content/site.js';
+---
+
+<section class="order" id={content.id} data-order>
+  <h2 class="h2">{content.title}</h2>
+  <div class="order__cols">
+    <div class="order__text">
+      <div class="order__icons">
+        {content.icons.map((icon) => <span class="order__icon" data-draw set:html={icon} />)}
+      </div>
+      <p>{content.text}</p>
+      <a class="btn btn--shine order__btn" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
+    </div>
+    <div class="order__art">
+      <Image class="order__photo" src={content.photo.src} alt={content.photo.alt} width={756} densities={[1, 2]} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .order {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b7-gap);
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: var(--block-pad-y) var(--gutter);
+  }
+
+  .order__cols {
+    display: flex;
+    align-items: stretch;
+    gap: var(--b7-cols-gap);
+  }
+
+  .order__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--b7-text-gap);
+  }
+
+  .order__icons {
+    display: flex;
+    gap: var(--b7-icons-gap);
+  }
+
+  .order__icon {
+    width: var(--b7-icon);
+    height: var(--b7-icon);
+  }
+
+  .order__icon :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .order__text p {
+    width: var(--b7-text-w);
+    margin: 0;
+    font: var(--fw-regular) var(--fs-body) / var(--lh-body) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .order__art {
+    position: relative;
+    flex: none;
+    width: var(--b7-img-w);
+  }
+
+  .order__art :global(.order__photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-panel);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-order]');
+
+  if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const icons = [...section.querySelectorAll('[data-draw]')];
+    const shapes = (el: Element) =>
+      [...el.querySelectorAll<SVGGeometryElement>('path, circle, ellipse, line, polyline, polygon, rect')];
+
+    icons.forEach((icon) =>
+      shapes(icon).forEach((s) => {
+        const len = s.getTotalLength() + 1;
+        gsap.set(s, { strokeDasharray: len, strokeDashoffset: len });
+      }),
+    );
+
+    const tl = gsap.timeline({ paused: true });
+    icons.forEach((icon, i) =>
+      tl.to(shapes(icon), { strokeDashoffset: 0, duration: 1.2, ease: 'power1.inOut', stagger: 0.04 }, i * 0.3),
+    );
+
+    ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });
+  }
+</script>

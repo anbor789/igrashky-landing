@@ -1,0 +1,310 @@
+---
+import { Image, getImage } from 'astro:assets';
+import content from '../content/block6.js';
+import site from '../content/site.js';
+
+const big = await Promise.all(content.toys.map((t) => getImage({ src: t.photo, width: 450, densities: [1, 2] })));
+const data = content.toys.map((t, i) => ({
+  name: t.name,
+  price: t.price,
+  category: t.category,
+  text: t.text,
+  src: big[i].src,
+  srcset: big[i].srcSet.attribute,
+}));
+const copies = [0, 1, 2];
+---
+
+<section class="popular" data-popular>
+  <div class="popular__panel">
+    <h2 class="h2">{content.title}</h2>
+    <div class="popular__scene" data-scene>
+      <div class="popular__plane">
+        <div class="popular__track" data-track>
+          {
+            copies.map((c) =>
+              content.toys.map((t, i) => (
+                <button class="popular__toy" type="button" data-toy={i} aria-label={t.name} tabindex={c === 1 ? 0 : -1} aria-hidden={c !== 1 ? 'true' : undefined}>
+                  <Image src={t.photo} alt="" width={230} densities={[1, 2]} draggable="false" />
+                </button>
+              )),
+            )
+          }
+        </div>
+      </div>
+    </div>
+    <p class="popular__hint">{content.hint}</p>
+  </div>
+
+  <dialog class="card" data-card aria-labelledby="card-name">
+    <img class="card__photo" data-f="photo" alt="" width="450" height="450" />
+    <div class="card__info">
+      <span class="card__pill" data-f="category"></span>
+      <h3 class="card__name" id="card-name" data-f="name"></h3>
+      <p class="card__text" data-f="text"></p>
+      <p class="card__price" data-f="price"></p>
+      <a class="btn btn--shine card__btn" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
+    </div>
+    <button class="card__close" type="button" data-close aria-label={content.close}>×</button>
+  </dialog>
+  <script type="application/json" data-toys set:html={JSON.stringify(data)} />
+</section>
+
+<style>
+  .popular {
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--panel-inset);
+  }
+
+  .popular__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b6-gap);
+    padding: var(--panel-pad);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg-blue);
+  }
+
+  .popular__scene {
+    position: relative;
+    height: var(--b6-stage-h);
+    overflow: hidden;
+    perspective: var(--b6-perspective);
+    perspective-origin: 50% 40%;
+    mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .popular__scene.is-dragging {
+    cursor: grabbing;
+  }
+
+  .popular__plane {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotateZ(var(--b6-tilt)) rotateY(var(--b6-turn));
+    transform-style: preserve-3d;
+  }
+
+  .popular__track {
+    display: flex;
+    transform-style: preserve-3d;
+  }
+
+  .popular__toy {
+    flex: none;
+    width: var(--b6-toy-w);
+    height: var(--b6-toy-h);
+    margin: 0 var(--b6-toy-gap) 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--b6-toy-radius);
+    overflow: hidden;
+    background: var(--color-white);
+    box-shadow: var(--b6-toy-shadow);
+    cursor: pointer;
+    transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn));
+    transition: transform var(--dur-fast);
+  }
+
+  .popular__toy:hover,
+  .popular__toy:focus-visible {
+    transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn)) translateZ(var(--b6-lift)) scale(var(--b6-hover-scale));
+  }
+
+  .popular__toy :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .popular__hint {
+    margin: 0;
+    text-align: center;
+    font: var(--fw-regular) var(--fs-hint) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .card {
+    width: var(--dialog-w);
+    max-width: calc(100% - 2 * var(--panel-inset));
+    height: var(--dialog-h);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dialog-radius);
+    overflow: hidden;
+    background: var(--color-white);
+    box-shadow: var(--dialog-shadow);
+  }
+
+  .card[open] {
+    display: flex;
+  }
+
+  .card::backdrop {
+    background: var(--dialog-veil);
+  }
+
+  .card__photo {
+    flex: none;
+    width: var(--dialog-h);
+    height: var(--dialog-h);
+    object-fit: cover;
+  }
+
+  .card__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--dialog-gap);
+    padding: var(--dialog-pad);
+  }
+
+  .card__pill {
+    padding: var(--pill-pad);
+    border-radius: var(--pill-radius);
+    background: var(--color-pill-bg);
+    font: var(--fw-regular) var(--fs-pill) / var(--lh-text) var(--font-text);
+    color: var(--color-accent-dark);
+  }
+
+  .card__name {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-dialog-name) / var(--lh-tight) var(--font-display);
+    color: var(--color-accent);
+  }
+
+  .card__text {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-dialog-text) / var(--lh-text) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .card__price {
+    margin: 0;
+    font: var(--fw-medium) var(--fs-price) / var(--lh-lead) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .card__close {
+    position: absolute;
+    top: var(--close-inset);
+    right: var(--close-inset);
+    width: var(--close-size);
+    height: var(--close-size);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-white);
+    font: var(--fw-regular) var(--fs-close) / 1 var(--font-text);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const section = document.querySelector<HTMLElement>('[data-popular]');
+  const scene = section?.querySelector<HTMLElement>('[data-scene]');
+  const track = section?.querySelector<HTMLElement>('[data-track]');
+  const card = section?.querySelector<HTMLDialogElement>('[data-card]');
+  const toys = JSON.parse(section?.querySelector('[data-toys]')?.textContent || '[]');
+
+  if (section && scene && track && card) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = toys.length;
+    const first = track.children[0] as HTMLElement;
+    const setW = () => (track.children[n] as HTMLElement).offsetLeft - first.offsetLeft;
+
+    let loop: gsap.core.Tween;
+    const build = () => {
+      const p = loop ? loop.progress() : 0;
+      loop?.kill();
+      const w = setW();
+      loop = gsap.fromTo(track, { x: -w * 1.5 }, { x: -w * 0.5, duration: n * 2.6, ease: 'none', repeat: -1 });
+      loop.progress(p);
+      if (still || card.open) loop.pause();
+    };
+    build();
+    addEventListener('resize', build);
+
+    const speed = (s: number) => gsap.to(loop, { timeScale: s, duration: 0.5, overwrite: true });
+    scene.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && speed(0.15));
+    scene.addEventListener('pointerleave', () => speed(1));
+
+    const wrap = gsap.utils.wrap(0, 1);
+    let startX = 0;
+    let startP = 0;
+    let down = false;
+    let moved = false;
+
+    scene.addEventListener('pointerdown', (e) => {
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startP = loop.progress();
+    });
+    addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        loop.pause();
+        scene.classList.add('is-dragging');
+      }
+      if (moved) loop.progress(wrap(startP + dx / setW()));
+    });
+    const up = () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        scene.classList.remove('is-dragging');
+        if (!still) loop.play();
+      }
+    };
+    addEventListener('pointerup', up);
+    addEventListener('pointercancel', up);
+
+    const fields = card.querySelectorAll<HTMLElement>('[data-f]');
+    const open = (i: number) => {
+      const t = toys[i];
+      fields.forEach((f) => {
+        const k = f.dataset.f!;
+        if (k === 'photo') {
+          (f as HTMLImageElement).src = t.src;
+          (f as HTMLImageElement).srcset = t.srcset;
+          (f as HTMLImageElement).alt = t.name;
+        } else f.textContent = t[k];
+      });
+      loop.pause();
+      card.showModal();
+      if (!still) gsap.fromTo(card, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' });
+    };
+
+    track.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>('[data-toy]');
+      if (!btn) return;
+      if (moved) {
+        moved = false;
+        e.preventDefault();
+        return;
+      }
+      open(Number(btn.dataset.toy));
+    });
+
+    card.addEventListener('click', (e) => {
+      if (e.target === card || (e.target as Element).closest('[data-close]')) card.close();
+    });
+    card.addEventListener('close', () => {
+      if (!still) loop.play();
+    });
+  }
+</script>

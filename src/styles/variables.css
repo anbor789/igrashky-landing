@@ -118,6 +118,52 @@
   --b5a-text-gap: 20px;
   --signature-rotate: 4deg;
 
+  /* Блок 06 */
+  --b6-gap: 20px;
+  --b6-stage-h: 520px;
+  --b6-toy-w: 230px;
+  --b6-toy-h: 310px;
+  --b6-toy-gap: 18px;
+  --b6-toy-radius: 22px;
+  --b6-toy-shadow: 0 16px 28px rgb(61 31 41 / 0.16);
+  --fs-hint: 15px;
+  --b6-perspective: 1200px;
+  --b6-tilt: -7deg;
+  --b6-turn: 6deg;
+  --b6-toy-turn: 12deg;
+  --b6-lift: 60px;
+  --b6-hover-scale: 1.06;
+  --color-pill-bg: #fbe6ec;
+  --fs-pill: 14px;
+  --pill-pad: 4px 12px;
+  --pill-radius: 20px;
+  --close-inset: 14px;
+  --dialog-w: 900px;
+  --dialog-h: 450px;
+  --dialog-radius: 28px;
+  --dialog-pad: 44px;
+  --dialog-gap: 14px;
+  --dialog-shadow: 0 30px 80px rgb(41 10 20 / 0.3);
+  --dialog-veil: rgb(36 36 36 / 0.45);
+  --fs-dialog-name: 42px;
+  --fs-dialog-text: 17px;
+  --fs-price: 26px;
+  --close-size: 44px;
+  --fs-close: 26px;
+
+  /* Блок 07 */
+  --b7-gap: 40px;
+  --b7-cols-gap: 30px;
+  --b7-text-gap: 30px;
+  --b7-icons-gap: 28px;
+  --b7-icon: 96px;
+  --b7-text-w: 504px;
+  --b7-img-w: 756px;
+
+  /* Кнопка-блиск */
+  --color-shine: #ec8ea6;
+  --dur-shine: 3.6s;
+
   /* Анімація */
   --dur-fast: 0.3s;
   --dur-sunbeam: 5s;
