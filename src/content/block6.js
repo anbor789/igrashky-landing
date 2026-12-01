@@ -30,9 +30,9 @@ export default {
     { name: 'Мавпочка на шторі', price: '350 грн', category: 'Естетам', text: 'Іграшка для оздоблення дитячої кімнати.', photo: mavpochka },
     { name: 'Корова Ух', price: '500 грн', category: 'Естетам', text: 'Гумористична іграшка для інтер’єру. Підійде як подарунок дорослому.', photo: korova },
     { name: 'Рукожоп', price: '700 грн', category: 'Естетам', text: 'Гумористична іграшка, декор, подарунок.', photo: rukozhop },
-    // TODO: ціну, категорію й опис дасть власниця
-    { name: 'Святий Миколай', price: '', category: '', text: '', photo: mykolai },
-    { name: 'Собачка Тоя', price: '', category: '', text: '', photo: toia },
-    { name: 'Лялька Світлана', price: '', category: '', text: '', photo: svitlana },
+    // TODO: категорію дасть власниця
+    { name: 'Святий Миколай', price: '500 грн', category: '', text: 'Інтер’єрна лялька для душі.', photo: mykolai },
+    { name: 'Собачка Тоя', price: '500 грн', category: '', text: 'Інтер’єрна лялька для душі.', photo: toia },
+    { name: 'Лялька Світлана', price: '500 грн', category: '', text: 'Інтер’єрна лялька для душі.', photo: svitlana },
   ],
 };
