@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import content from '../content/block1.js';
+import site from '../content/site.js';
+---
+
+<header class="header" data-header>
+  <div class="header__inner">
+    <a class="header__logo" href={content.homeHref}>
+      <Image src={content.logo.src} alt={content.logo.alt} width={178} densities={[1, 2, 3]} loading="eager" />
+    </a>
+    <nav class="header__menu">
+      {content.menu.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="btn btn--sm" href={site.telegram} target="_blank" rel="noopener">{content.button}</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg-page);
+    transition: box-shadow var(--dur-fast);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--container);
+    height: var(--header-h);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    transition: height var(--dur-fast);
+  }
+
+  .header__logo {
+    padding: 0 var(--logo-pad);
+  }
+
+  .header__logo img {
+    width: var(--logo-w);
+    transform-origin: left center;
+    transition: transform var(--dur-fast);
+  }
+
+  .header__menu {
+    display: flex;
+    gap: var(--space-menu);
+    font: var(--fw-medium) var(--fs-menu) / var(--lh-menu) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .header__menu a:hover {
+    color: var(--color-accent);
+  }
+
+  .header.is-scrolled {
+    box-shadow: var(--shadow-header);
+  }
+
+  .header.is-scrolled .header__inner {
+    height: var(--header-h-scrolled);
+  }
+
+  .header.is-scrolled .header__logo img {
+    transform: scale(var(--logo-scale-scrolled));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header,
+    .header__inner,
+    .header__logo img {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const header = document.querySelector('[data-header]');
+  if (header) {
+    ScrollTrigger.create({
+      start: 1,
+      end: 'max',
+      toggleClass: { targets: header, className: 'is-scrolled' },
+    });
+  }
+</script>
