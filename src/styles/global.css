@@ -12,6 +12,11 @@ section[id] {
   scroll-margin-top: var(--header-h-scrolled);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   cursor: var(--cursor-arrow);
@@ -58,8 +63,20 @@ a {
 
 .h2 {
   margin: 0;
-  font: var(--fw-regular) var(--fs-h2) / var(--lh-tight) var(--font-display);
+  font: var(--fw-regular) var(--fs-m-h2) / var(--lh-tight) var(--font-display);
   color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .h2 {
+    font-size: var(--fs-t-h2);
+  }
+}
+
+@media (min-width: 1200px) {
+  .h2 {
+    font-size: var(--fs-h2);
+  }
 }
 
 .btn--shine {

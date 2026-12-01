@@ -5,6 +5,16 @@ import content from '../content/block3.js';
 
 <section class="cats" id={content.id}>
   <h2 class="h2">{content.title}</h2>
+  <ul class="cats__grid">
+    {
+      content.cards.map((card) => (
+        <li>
+          <Image src={card.photo} alt={card.alt} width={310} densities={[1, 2]} />
+          <p>{card.label}</p>
+        </li>
+      ))
+    }
+  </ul>
   <div class="cats__fit" data-cats-fit>
     <div class="cats__stage" data-cats-stage>
       {
@@ -151,6 +161,40 @@ import content from '../content/block3.js';
     stroke-width: 1.8;
     stroke-dasharray: 5 3;
     stroke-linecap: round;
+  }
+  .cats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--m-grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cats__grid img {
+    width: 100%;
+    aspect-ratio: 310 / 507;
+    object-fit: cover;
+    border-radius: var(--card-radius);
+  }
+
+  .cats__grid p {
+    margin: var(--space-text) 0 0;
+    text-align: center;
+    font: var(--fw-regular) var(--m-card-label) / var(--lh-h3) var(--font-display);
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 767px) {
+    .cats__fit {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cats__grid {
+      display: none;
+    }
   }
 </style>
 

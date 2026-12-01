@@ -83,6 +83,30 @@ import site from '../content/site.js';
     object-fit: cover;
     border-radius: var(--radius-panel);
   }
+  @media (max-width: 1023px) {
+    .order__cols {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .order__icons {
+      flex-wrap: wrap;
+    }
+
+    .order__icon {
+      width: var(--m-b7-icon);
+      height: var(--m-b7-icon);
+    }
+
+    .order__text p {
+      width: 100%;
+    }
+
+    .order__art {
+      width: 100%;
+      height: var(--m-b7-img-h);
+    }
+  }
 </style>
 
 <script>

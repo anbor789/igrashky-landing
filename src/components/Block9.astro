@@ -145,6 +145,31 @@ import content from '../content/block9.js';
     font: var(--fw-medium) var(--fs-lead) / var(--lh-lead) var(--font-text);
     color: var(--color-text-muted);
   }
+  @media (max-width: 1023px) {
+    .ask {
+      padding: 0 var(--panel-inset);
+    }
+
+    .ask__banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-text);
+    }
+
+    .ask__icon {
+      width: var(--m-b9-icon);
+      height: var(--m-b9-icon);
+    }
+
+    .ask__text p {
+      font-size: var(--fs-m-lead);
+    }
+
+    .ask__form {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
 </style>
 
 <script>

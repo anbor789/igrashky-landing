@@ -133,6 +133,27 @@ import content from '../content/block8.js';
     box-shadow: var(--b8-bubble-shadow);
     font-size: var(--fs-reaction);
   }
+  @media (max-width: 1023px) {
+    .reviews__list {
+      grid-template-columns: 1fr;
+      gap: var(--b5-gap);
+    }
+
+    .msg,
+    .msg:nth-child(n + 4) {
+      grid-column: auto;
+      margin-top: 0;
+    }
+
+    .msg:nth-child(2),
+    .msg:nth-child(5) {
+      margin-top: 0;
+    }
+
+    .msg:nth-child(even) {
+      margin-left: var(--b8-stagger);
+    }
+  }
 </style>
 
 <script>

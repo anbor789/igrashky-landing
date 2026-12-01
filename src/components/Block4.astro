@@ -46,4 +46,17 @@ import content from '../content/block4.js';
     object-fit: contain;
     opacity: var(--partner-opacity);
   }
+  @media (max-width: 1023px) {
+    .partners__panel {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--m-grid-gap) var(--b5-gap);
+    }
+
+    .partners__title {
+      flex-basis: 100%;
+      text-align: center;
+      white-space: normal;
+    }
+  }
 </style>

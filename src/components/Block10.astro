@@ -172,6 +172,43 @@ import site from '../content/site.js';
     color: var(--color-text-muted);
   }
 
+  @media (max-width: 1023px) {
+    .foot__panel {
+      padding: var(--b10-pad);
+      padding-left: var(--panel-pad);
+      padding-right: var(--panel-pad);
+    }
+
+    .foot__title {
+      font-size: var(--fs-m-thanks);
+      text-align: center;
+    }
+
+    .foot__btn {
+      width: 100%;
+      max-width: var(--b10-btn-w);
+    }
+
+    .foot__row {
+      flex-direction: column;
+      gap: var(--b10-gap);
+    }
+
+    .foot__logo :global(svg) {
+      width: var(--m-b10-logo-w);
+      height: var(--m-b10-logo-h);
+    }
+
+    .foot__menu {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--m-grid-gap) var(--space-menu);
+    }
+
+    .foot__copy {
+      text-align: center;
+    }
+  }
   @keyframes wave {
     0%, 60%, 100% { transform: rotate(0); }
     10%, 30%, 50% { transform: rotate(-22deg); }

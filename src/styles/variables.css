@@ -41,10 +41,27 @@
   --lh-text: 1.5;
   --lh-menu: 1.4;
 
+  /* Мобільні розміри блоків */
+  --fs-m-h2: 34px;
+  --fs-t-h2: 48px;
+  --m-card-label: 22px;
+  --m-grid-gap: 16px;
+  --m-about-zoom: 0.66;
+  --m-toy-w: 180px;
+  --m-toy-h: 243px;
+  --m-stage-h: 380px;
+  --m-dialog-pad: 24px;
+  --m-b7-icon: 64px;
+  --m-b7-img-h: 220px;
+  --m-b9-icon: 72px;
+  --fs-m-thanks: 30px;
+  --m-b10-logo-w: 160px;
+  --m-b10-logo-h: 81px;
+
   /* Сітка і відступи */
   --container: 1440px;
-  --gutter: 75px;
-  --space-section: 72px;
+  --gutter: 16px;
+  --space-section: 48px;
   --space-menu: 30px;
   --space-text: 16px;
 
@@ -115,7 +132,7 @@
   --cards-scale: 0.72;
 
   /* Блок 04 */
-  --panel-pad: 60px;
+  --panel-pad: 24px;
   --partner-opacity: 0.55;
 
   /* Блок 05 */
@@ -250,4 +267,12 @@
   /* Анімація */
   --dur-fast: 0.3s;
   --dur-sunbeam: 5s;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 75px;
+    --space-section: 72px;
+    --panel-pad: 60px;
+  }
 }

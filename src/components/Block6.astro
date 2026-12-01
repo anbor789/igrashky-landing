@@ -250,6 +250,41 @@ const copies = [0, 1, 2];
     color: var(--color-text);
     cursor: var(--cursor-arrow);
   }
+  @media (max-width: 1023px) {
+    .popular {
+      --b6-toy-w: var(--m-toy-w);
+      --b6-toy-h: var(--m-toy-h);
+      --b6-stage-h: var(--m-stage-h);
+    }
+
+    .card[open] {
+      flex-direction: column;
+    }
+
+    .card {
+      height: auto;
+      max-height: calc(100dvh - 2 * var(--panel-inset));
+      overflow-y: auto;
+    }
+
+    .card__photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .card__info {
+      padding: var(--m-dialog-pad);
+    }
+
+    .card__name {
+      font-size: var(--fs-m-h2);
+    }
+
+    .card__btn {
+      align-self: stretch;
+    }
+  }
 </style>
 
 <script>

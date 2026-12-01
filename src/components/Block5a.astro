@@ -78,6 +78,16 @@ import content from '../content/block5a.js';
     color: var(--color-accent);
     transform: rotate(var(--signature-rotate));
   }
+  @media (max-width: 1023px) {
+    .about {
+      flex-direction: column;
+      gap: var(--b5-gap);
+    }
+
+    .about__art {
+      zoom: var(--m-about-zoom);
+    }
+  }
 </style>
 
 <script>
