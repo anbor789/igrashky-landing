@@ -185,6 +185,14 @@
   --b9-icon: 100px;
   --b9-text-gap: 10px;
   --b9-q-stroke: 2.6;
+  --b9-form-w: 440px;
+  --b9-form-gap: 12px;
+  --field-h: 48px;
+  --field-pad: 0 18px;
+  --field-radius: 16px;
+  --field-area-h: 96px;
+  --field-border: #f3c9d5;
+  --fs-field: 16px;
 
   /* Блок 10 */
   --b10-pad: 84px 60px 28px;

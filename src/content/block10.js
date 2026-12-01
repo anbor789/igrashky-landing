@@ -16,7 +16,7 @@ export default {
   button: 'Написати в Telegram',
   contacts: [
     { label: 'Telegram', href: site.telegram, icon: telegram },
-    { label: 'Email', href: site.email, icon: email },
+    { label: 'Написати мені', href: '#ask', icon: email, local: true },
     { label: 'Instagram', href: site.instagram, icon: instagram },
   ],
   copy: '© 2026 · Політика конфіденційності',

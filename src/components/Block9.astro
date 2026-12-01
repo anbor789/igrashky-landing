@@ -2,7 +2,7 @@
 import content from '../content/block9.js';
 ---
 
-<section class="ask">
+<section class="ask" id={content.id}>
   <div class="ask__banner" data-ask>
     <svg class="ask__fx" data-fx aria-hidden="true"></svg>
     <span class="ask__icon" aria-hidden="true" set:html={content.icon} />
@@ -10,6 +10,14 @@ import content from '../content/block9.js';
       <h2 class="h2">{content.title}</h2>
       <p>{content.lead}</p>
     </div>
+    <form class="ask__form" action={content.form.endpoint} method="post" data-form>
+      <input class="ask__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input class="ask__field" type="text" name="name" placeholder={content.form.name} aria-label={content.form.name} maxlength="80" required />
+      <input class="ask__field" type="text" name="contact" placeholder={content.form.contact} aria-label={content.form.contact} maxlength="120" required />
+      <textarea class="ask__field ask__field--area" name="message" placeholder={content.form.message} aria-label={content.form.message} maxlength="2000" required></textarea>
+      <button class="btn ask__btn" type="submit" data-sending={content.form.sending}>{content.form.submit}</button>
+      <p class="ask__status" role="status" data-status data-ok={content.form.ok} data-error={content.form.error}></p>
+    </form>
   </div>
 </section>
 
@@ -74,6 +82,64 @@ import content from '../content/block9.js';
     gap: var(--b9-text-gap);
   }
 
+  .ask__form {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--b9-form-gap);
+    width: var(--b9-form-w);
+    margin-left: auto;
+  }
+
+  .ask__trap {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+  }
+
+  .ask__field {
+    width: 100%;
+    height: var(--field-h);
+    padding: var(--field-pad);
+    border: 1px solid var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--color-white);
+    font: var(--fw-regular) var(--fs-field) / var(--lh-text) var(--font-text);
+    color: var(--color-text);
+    outline: none;
+    transition: border-color var(--dur-fast);
+  }
+
+  .ask__field:focus {
+    border-color: var(--color-accent);
+  }
+
+  .ask__field--area {
+    height: var(--field-area-h);
+    padding-top: var(--b9-form-gap);
+    resize: none;
+  }
+
+  .ask__btn {
+    align-self: flex-start;
+    border: 0;
+  }
+
+  .ask__btn:disabled {
+    opacity: 0.6;
+  }
+
+  .ask__status {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .ask__status:empty {
+    display: none;
+  }
+
   .ask__text p {
     margin: 0;
     font: var(--fw-medium) var(--fs-lead) / var(--lh-lead) var(--font-text);
@@ -85,6 +151,34 @@ import content from '../content/block9.js';
   const NS = 'http://www.w3.org/2000/svg';
   const banner = document.querySelector<HTMLElement>('[data-ask]');
   const fx = banner?.querySelector<SVGSVGElement>('[data-fx]');
+
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const status = form?.querySelector<HTMLElement>('[data-status]');
+  const btn = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+
+  if (form && status && btn) {
+    const label = btn.textContent;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = btn.dataset.sending!;
+      status.textContent = '';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = status.dataset.ok!;
+      } catch {
+        status.textContent = status.dataset.error!;
+      }
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  }
 
   if (banner && fx) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -24,7 +24,7 @@ import site from '../content/site.js';
         {
           content.contacts.map((c) => (
             <li>
-              <a href={c.href} target="_blank" rel="noopener" aria-label={c.label} set:html={c.icon} />
+              <a href={c.href} target={c.local ? undefined : '_blank'} rel={c.local ? undefined : 'noopener'} aria-label={c.label} set:html={c.icon} />
             </li>
           ))
         }
