@@ -1,0 +1,158 @@
+---
+import content from '../content/block5.js';
+---
+
+<section class="craft" id={content.id} data-craft>
+  <h2 class="h2">{content.title}</h2>
+  <div class="craft__cols">
+    <ul class="craft__steps">
+      {
+        content.steps.map((s) => (
+          <li class="craft__step">
+            <span class="craft__icon" data-draw set:html={s.icon} />
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="craft__house" data-house set:html={content.house} />
+    <ul class="craft__benefits">
+      {
+        content.benefits.map((b) => (
+          <li class="craft__benefit">
+            <span class="craft__icon craft__icon--lg" data-draw set:html={b.icon} />
+            <div class="craft__benefit-text">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .craft {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b5-gap);
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: var(--block-pad-y) var(--gutter);
+  }
+
+  .craft__cols {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .craft__steps,
+  .craft__benefits {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .craft__steps {
+    gap: var(--b5-steps-gap);
+    width: var(--b5-steps-w);
+  }
+
+  .craft__benefits {
+    gap: var(--b5-gap);
+  }
+
+  .craft__step,
+  .craft__benefit {
+    display: flex;
+    align-items: center;
+    gap: var(--b5-item-gap);
+  }
+
+  .craft__step p {
+    flex: 1;
+    margin: 0;
+    font: var(--fw-regular) var(--fs-body) / var(--lh-body) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .craft__icon {
+    flex: none;
+    width: var(--b5-icon);
+    height: var(--b5-icon);
+  }
+
+  .craft__icon--lg {
+    width: var(--b5-icon-lg);
+    height: var(--b5-icon-lg);
+  }
+
+  .craft__icon :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .craft__house {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--b5-house-w);
+    height: var(--b5-house-h);
+  }
+
+  .craft__benefit-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b5-benefit-text-gap);
+    width: var(--b5-benefit-w);
+  }
+
+  .craft__benefit-text h3 {
+    margin: 0;
+    font: var(--fw-medium) var(--fs-title-sm) / var(--lh-lead) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .craft__benefit-text p {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-small) / var(--lh-body) var(--font-text);
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-craft]');
+
+  if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const shapes = (el: Element) =>
+      [...el.querySelectorAll<SVGGeometryElement>('path, circle, ellipse, line, polyline, polygon, rect')];
+    const icons = [...section.querySelectorAll('[data-draw]')];
+    const house = section.querySelector('[data-house]');
+
+    icons.forEach((icon) =>
+      shapes(icon).forEach((s) => {
+        const len = s.getTotalLength() + 1;
+        gsap.set(s, { strokeDasharray: len, strokeDashoffset: len });
+      }),
+    );
+    gsap.set(house, { opacity: 0, y: 24 });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.to(house, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0);
+    icons.forEach((icon, i) =>
+      tl.to(shapes(icon), { strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut', stagger: 0.04 }, 0.2 + i * 0.25),
+    );
+
+    ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });
+  }
+</script>

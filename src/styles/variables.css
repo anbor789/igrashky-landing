@@ -25,6 +25,10 @@
   --fs-h2: 64px;
   --fs-lead: 28px;
   --fs-h3: 34px;
+  --fs-body: 18px;
+  --fs-small: 16px;
+  --fs-title-sm: 20px;
+  --fs-signature: 36px;
   --fs-menu: 16px;
   --fs-btn: 18px;
   --fs-btn-sm: 16px;
@@ -33,6 +37,8 @@
   --lh-btn: 1.2;
   --lh-lead: 1.3;
   --lh-h3: 1.2;
+  --lh-body: 1.6;
+  --lh-text: 1.5;
   --lh-menu: 1.4;
 
   /* Сітка і відступи */
@@ -85,6 +91,32 @@
   /* Блок 04 */
   --panel-pad: 60px;
   --partner-opacity: 0.55;
+
+  /* Блок 05 */
+  --b5-gap: 40px;
+  --b5-steps-w: 459px;
+  --b5-steps-gap: 32px;
+  --b5-item-gap: 20px;
+  --b5-icon: 56px;
+  --b5-icon-lg: 64px;
+  --b5-house-w: 403px;
+  --b5-house-h: 523px;
+  --b5-benefit-w: 332px;
+  --b5-benefit-text-gap: 10px;
+
+  /* Блок 05а */
+  --b5a-gap: 80px;
+  --b5a-art-w: 480px;
+  --b5a-art-h: 540px;
+  --b5a-spot-w: 420px;
+  --b5a-spot-h: 400px;
+  --b5a-spot-x: 40px;
+  --b5a-spot-y: 82px;
+  --b5a-photo: 360px;
+  --b5a-photo-x: 60px;
+  --b5a-photo-y: 90px;
+  --b5a-text-gap: 20px;
+  --signature-rotate: 4deg;
 
   /* Анімація */
   --dur-fast: 0.3s;
