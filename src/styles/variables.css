@@ -163,6 +163,20 @@
   --b7-img-w: 756px;
   --b7-img-h: 328px;
 
+  /* Блок 08 */
+  --b8-gap: 40px;
+  --b8-cards-gap: 24px;
+  --b8-bubble-pad: 20px 24px;
+  --b8-bubble-radius: 24px 24px 24px 6px;
+  --b8-bubble-shadow: 0 6px 18px rgb(36 36 36 / 0.07);
+  --b8-bubble-gap: 10px;
+  --b8-avatar: 40px;
+  --b8-reaction: 34px;
+  --b8-stagger: 36px;
+  --fs-review: 17px;
+  --fs-review-note: 14px;
+  --fs-reaction: 18px;
+
   /* Кнопка-блиск */
   --color-shine: #ec8ea6;
   --dur-shine: 3.6s;

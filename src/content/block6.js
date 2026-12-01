@@ -1,6 +1,5 @@
 import zaichyk from '../assets/block6/zaichyk.jpg';
 import umka from '../assets/block6/umka.jpg';
-import iryska from '../assets/block6/iryska.jpg';
 import keks from '../assets/block6/keks.jpg';
 import olia from '../assets/block6/olia.jpg';
 import olesia from '../assets/block6/olesia.jpg';
@@ -10,6 +9,9 @@ import kravets from '../assets/block6/kravets.jpg';
 import mavpochka from '../assets/block6/mavpochka.jpg';
 import korova from '../assets/block6/korova.jpg';
 import rukozhop from '../assets/block6/rukozhop.jpg';
+import mykolai from '../assets/block6/mykolai.jpg';
+import toia from '../assets/block6/toia.jpg';
+import svitlana from '../assets/block6/svitlana.jpg';
 
 export default {
   title: 'Найпопулярніші іграшки',
@@ -19,8 +21,6 @@ export default {
   toys: [
     { name: 'Брязкальце «Зайчик»', price: '100 грн', category: 'Найменшим', text: 'Для найменших. З екологічно чистих матеріалів.', photo: zaichyk },
     { name: 'Медведик Умка', price: '500 грн', category: 'Найменшим', text: 'Чудовий подарунок для малюків.', photo: umka },
-    // TODO: фото Іриски замінити на власне
-    { name: 'Іриска', price: '250 грн', category: 'Допитливим', text: 'Гарненька іграшка для дівчаток від 3-х років.', photo: iryska },
     { name: 'Зайка «Кекс»', price: '1500 грн', category: 'Допитливим', text: 'Іграшка-трансформер.', photo: keks },
     { name: 'Лялька Оля', price: '1000 грн', category: 'Допитливим', text: 'Лялька висотою 20 см.', photo: olia },
     { name: 'Мишеня Олеся', price: '200 грн', category: 'Допитливим', text: 'Маленька іграшка для маленького серця.', photo: olesia },
@@ -30,5 +30,9 @@ export default {
     { name: 'Мавпочка на шторі', price: '350 грн', category: 'Естетам', text: 'Іграшка для оздоблення дитячої кімнати.', photo: mavpochka },
     { name: 'Корова Ух', price: '500 грн', category: 'Естетам', text: 'Гумористична іграшка для інтер’єру. Підійде як подарунок дорослому.', photo: korova },
     { name: 'Рукожоп', price: '700 грн', category: 'Естетам', text: 'Гумористична іграшка, декор, подарунок.', photo: rukozhop },
+    // TODO: ціну, категорію й опис дасть власниця
+    { name: 'Святий Миколай', price: '', category: '', text: '', photo: mykolai },
+    { name: 'Собачка Тоя', price: '', category: '', text: '', photo: toia },
+    { name: 'Лялька Світлана', price: '', category: '', text: '', photo: svitlana },
   ],
 };

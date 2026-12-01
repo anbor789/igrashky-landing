@@ -1,0 +1,160 @@
+---
+import content from '../content/block8.js';
+---
+
+<section class="reviews" id={content.id} data-reviews>
+  <div class="reviews__panel">
+    <h2 class="h2">{content.title}</h2>
+    <ul class="reviews__list">
+      {
+        content.reviews.map((r) => (
+          <li class="msg" data-msg>
+            <div class="msg__head">
+              <span class="msg__avatar" aria-hidden="true">{r.name[0]}</span>
+              <span class="msg__who">
+                <b>{r.name}</b>
+                <span>{r.note}</span>
+              </span>
+            </div>
+            <p class="msg__text">{r.text}</p>
+            <span class="msg__ticks" aria-hidden="true">✓✓</span>
+            <span class="msg__reaction" aria-hidden="true">{r.reaction}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--panel-inset);
+  }
+
+  .reviews__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b8-gap);
+    padding: var(--panel-pad);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg-blue);
+  }
+
+  .reviews__list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: start;
+    gap: var(--b8-cards-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .msg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--b8-bubble-gap);
+    grid-column: span 2;
+    padding: var(--b8-bubble-pad);
+    border-radius: var(--b8-bubble-radius);
+    background: var(--color-white);
+    box-shadow: var(--b8-bubble-shadow);
+  }
+
+  .msg:nth-child(2) {
+    margin-top: var(--b8-stagger);
+  }
+
+  .msg:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .msg:nth-child(5) {
+    margin-top: var(--b8-stagger);
+  }
+
+  .msg__head {
+    display: flex;
+    align-items: center;
+    gap: var(--b8-bubble-gap);
+  }
+
+  .msg__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--b8-avatar);
+    height: var(--b8-avatar);
+    border-radius: 50%;
+    background: var(--color-pill-bg);
+    font: var(--fw-medium) var(--fs-title-sm) / 1 var(--font-text);
+    color: var(--color-accent);
+  }
+
+  .msg__who {
+    display: flex;
+    flex-direction: column;
+    font: var(--fw-regular) var(--fs-review-note) / var(--lh-text) var(--font-text);
+    color: var(--color-text-soft);
+  }
+
+  .msg__who b {
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-small);
+    color: var(--color-text);
+  }
+
+  .msg__text {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-review) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .msg__ticks {
+    align-self: flex-end;
+    font: var(--fw-regular) var(--fs-review-note) / 1 var(--font-text);
+    letter-spacing: -0.3em;
+    color: var(--color-accent);
+  }
+
+  .msg__reaction {
+    position: absolute;
+    right: var(--b8-cards-gap);
+    bottom: calc(var(--b8-reaction) / -2);
+    display: grid;
+    place-items: center;
+    width: var(--b8-reaction);
+    height: var(--b8-reaction);
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: var(--b8-bubble-shadow);
+    font-size: var(--fs-reaction);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-reviews]');
+
+  if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const msgs = [...section.querySelectorAll<HTMLElement>('[data-msg]')];
+    const reactions = msgs.map((m) => m.querySelector('.msg__reaction'));
+    gsap.set(msgs, { opacity: 0, y: 30, scale: 0.92, transformOrigin: '0% 100%' });
+    gsap.set(reactions, { scale: 0 });
+
+    const tl = gsap.timeline({ paused: true });
+    msgs.forEach((m, i) => {
+      tl.to(m, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, i * 0.35);
+      tl.to(reactions[i], { scale: 1, duration: 0.4, ease: 'back.out(3)' }, i * 0.35 + 0.45);
+    });
+
+    ScrollTrigger.create({ trigger: section, start: 'top 60%', once: true, onEnter: () => tl.play() });
+  }
+</script>
