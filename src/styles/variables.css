@@ -47,9 +47,9 @@
   --m-card-label: 22px;
   --m-grid-gap: 16px;
   --m-about-zoom: 0.66;
-  --m-toy-w: 180px;
-  --m-toy-h: 243px;
-  --m-stage-h: 380px;
+  --m-toy-w: min(72vw, 280px);
+  --m-toy-h: calc(var(--m-toy-w) * 1.35);
+  --m-stage-h: calc(var(--m-toy-h) + 140px);
   --m-dialog-pad: 24px;
   --m-b7-icon: 64px;
   --m-b7-img-h: 220px;
