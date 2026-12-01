@@ -1,11 +1,15 @@
 ---
+import '../styles/fonts.css';
 import '../styles/variables.css';
 import '../styles/global.css';
 import site from '../content/site.js';
+import schema from '../content/schema.js';
 
 const base = (process.env.URL || site.url).replace(/\/$/, '');
 const share = site.share;
 const { title = site.title, description = site.description } = Astro.props;
+const canonical = base + Astro.url.pathname;
+const isHome = Astro.url.pathname === '/';
 ---
 
 <!doctype html>
@@ -18,9 +22,11 @@ const { title = site.title, description = site.description } = Astro.props;
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
-    <meta property="og:url" content={base + '/'} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={share.title} />
     <meta property="og:description" content={share.description} />
     <meta property="og:image" content={base + share.image} />
@@ -31,16 +37,10 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="twitter:title" content={share.title} />
     <meta name="twitter:description" content={share.description} />
     <meta name="twitter:image" content={base + share.image} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Rubik+Bubbles&family=Rubik:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito&family=Pacifico&text=%D0%B0%D1%87%D0%BA%D0%BE%D0%BC%D1%80%D1%96%D1%97%D0%B5%D0%B3%D1%88%D0%B8i&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/rubik-bubbles-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rubik-bubbles-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(schema(base))} />}
   </head>
   <body id="top">
     <slot />

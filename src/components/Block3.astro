@@ -9,7 +9,7 @@ import content from '../content/block3.js';
     {
       content.cards.map((card) => (
         <li>
-          <Image src={card.photo} alt={card.alt} width={310} densities={[1, 2]} />
+          <Image src={card.photo} alt={card.alt} width={310} widths={[200, 310, 400, 620]} sizes="46vw" />
           <p>{card.label}</p>
         </li>
       ))

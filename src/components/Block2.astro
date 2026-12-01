@@ -11,7 +11,15 @@ import content from '../content/block2.js';
     </div>
     <div class="hero__bear" data-hero-bear>
       <div class="hero__photo" data-hero-photo>
-        <Image src={content.photo.src} alt={content.photo.alt} width={327} densities={[1, 2]} loading="eager" />
+        <Image
+          src={content.photo.src}
+          alt={content.photo.alt}
+          width={327}
+          widths={[240, 327, 480, 654]}
+          sizes="(min-width: 1024px) 327px, 240px"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
       <div class="hero__sketch" data-hero-sketch aria-hidden="true" set:html={content.sketch} />
     </div>
