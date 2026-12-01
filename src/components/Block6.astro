@@ -25,7 +25,9 @@ const copies = [0, 1, 2];
             copies.map((c) =>
               content.toys.map((t, i) => (
                 <button class="popular__toy" type="button" data-toy={i} aria-label={t.name} tabindex={c === 1 ? 0 : -1} aria-hidden={c !== 1 ? 'true' : undefined}>
-                  <Image src={t.photo} alt="" width={230} densities={[1, 2]} loading="eager" draggable="false" />
+                  <span class="popular__face">
+                    <Image src={t.photo} alt="" width={230} densities={[1, 2]} loading="eager" draggable="false" />
+                  </span>
                 </button>
               )),
             )
@@ -123,25 +125,33 @@ const copies = [0, 1, 2];
     margin: 0 var(--b6-toy-gap) 0 0;
     padding: 0;
     border: 0;
+    background: none;
+    cursor: pointer;
+    transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn));
+    transform-style: preserve-3d;
+  }
+
+  .popular__face {
+    display: block;
+    width: 100%;
+    height: 100%;
     border-radius: var(--b6-toy-radius);
     overflow: hidden;
     background: var(--color-white);
     box-shadow: var(--b6-toy-shadow);
-    cursor: pointer;
-    transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn));
+    pointer-events: none;
     transition: transform var(--dur-fast);
   }
 
-  .popular__toy:hover,
-  .popular__toy:focus-visible {
-    transform: rotateZ(calc(var(--b6-tilt) * -1)) rotateY(var(--b6-toy-turn)) translateZ(var(--b6-lift)) scale(var(--b6-hover-scale));
+  .popular__toy:hover .popular__face,
+  .popular__toy:focus-visible .popular__face {
+    transform: translateZ(var(--b6-lift)) scale(var(--b6-hover-scale));
   }
 
-  .popular__toy :global(img) {
+  .popular__face :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    pointer-events: none;
   }
 
   .popular__hint {
