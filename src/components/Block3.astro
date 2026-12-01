@@ -177,6 +177,8 @@ import content from '../content/block3.js';
     const R = 30;
     const START = -100;
     const END = 4 * W + 3 * GAP + 40;
+    const BALL_END = 4 * W + 3 * GAP - 31;
+    const BALL_END_SCALE = 0.55;
 
     const cards = [...stage.querySelectorAll<HTMLElement>('[data-cats-card]')];
     const labels = [...stage.querySelectorAll<HTMLElement>('[data-cats-label]')];
@@ -202,7 +204,10 @@ import content from '../content/block3.js';
     const threadRect = stage.querySelector('[data-cats-thread-rect]')!;
 
     if (reduced) {
-      threadRect.setAttribute('width', String(END - START));
+      threadRect.setAttribute('width', String(BALL_END - START));
+      const ball = stage.querySelector<SVGGElement>('[data-cats-ball]')!;
+      ball.setAttribute('transform', `translate(${BALL_END} ${LINE - R * BALL_END_SCALE}) scale(${BALL_END_SCALE})`);
+      ball.style.opacity = '1';
     } else {
       const NS = 'http://www.w3.org/2000/svg';
       const stitchGroup = stage.querySelector('[data-cats-stitches]')!;
@@ -236,7 +241,7 @@ import content from '../content/block3.js';
         threadRect.setAttribute('width', String(Math.max(0, pos.x - START)));
         cards.forEach((card, i) => {
           const left = i * (W + GAP);
-          const p = Math.min(1, Math.max(0, (pos.x - left) / W));
+          const p = Math.min(1, Math.max(0, (pos.x - left) / (BALL_END - 3 * W - 3 * GAP)));
           card.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
           const s = stitches[i];
           s.rect.setAttribute('width', String(Math.max(0, Math.min(W, pos.x - left - R * 0.3))));
@@ -280,11 +285,13 @@ import content from '../content/block3.js';
         start: 'top 40%',
         once: true,
         onEnter: () => {
-          gsap
-            .timeline()
-            .to(pos, { x: END - 40, s: 0.55, duration: 3.2, ease: 'power1.inOut', onUpdate: place })
-            .to(pos, { x: END, duration: 0.3, ease: 'power2.out', onUpdate: place })
-            .to(ball, { opacity: 0, duration: 0.35 }, '-=0.1');
+          gsap.to(pos, {
+            x: BALL_END,
+            s: BALL_END_SCALE,
+            duration: 3.5,
+            ease: 'power1.inOut',
+            onUpdate: place,
+          });
         },
       });
     }
