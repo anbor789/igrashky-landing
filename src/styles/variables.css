@@ -73,11 +73,11 @@
   /* Блок 03 */
   --block-pad-y: 30px;
   --h2-gap: 19px;
-  --cards-w: 1291px;
+  --cards-w: 1420px;
   --cards-h: 640px;
   --card-w: 310px;
   --card-h: 507px;
-  --card-gap: 17px;
+  --card-gap: 60px;
   --card-radius: 150px;
   --card-label-top: 521px;
   --cards-scale: 0.72;
