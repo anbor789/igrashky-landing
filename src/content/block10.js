@@ -17,7 +17,7 @@ export default {
   button: 'Замовити іграшку',
   contacts: [
     { label: 'Telegram', href: site.telegram, icon: telegram },
-    { label: 'Написати мені', href: '#ask', icon: email, local: true },
+    { label: 'Написати листа', href: site.email, icon: email },
     { label: 'Instagram', href: site.instagram, icon: instagram },
   ],
   copy: '© 2026 ·',
