@@ -326,13 +326,13 @@ import content from '../content/block3.js';
 
       ScrollTrigger.create({
         trigger: stage,
-        start: 'top 40%',
+        start: 'top 70%',
         once: true,
         onEnter: () => {
           gsap.to(pos, {
             x: BALL_END,
             s: BALL_END_SCALE,
-            duration: 3.5,
+            duration: 1.8,
             ease: 'power1.inOut',
             onUpdate: place,
           });
