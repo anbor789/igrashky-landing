@@ -2,6 +2,7 @@ import photo from '../assets/block5a/ganna.png';
 import thread from '../assets/block5a/nytka.svg?raw';
 
 export default {
+  id: 'about',
   title: 'Про мене',
   photo: { src: photo, alt: 'Ганна, авторка іграшок' },
   thread,

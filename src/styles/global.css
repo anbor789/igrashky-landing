@@ -8,6 +8,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: var(--header-h-scrolled);
+}
+
 body {
   margin: 0;
   cursor: var(--cursor-arrow);

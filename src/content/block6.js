@@ -14,6 +14,7 @@ import toia from '../assets/block6/toia.jpg';
 import svitlana from '../assets/block6/svitlana.jpg';
 
 export default {
+  id: 'popular',
   title: 'Найпопулярніші іграшки',
   hint: 'Наведіть курсор, і іграшки сповільняться. Натисніть на іграшку, щоб побачити опис і ціну.',
   button: 'Замовити в Telegram',

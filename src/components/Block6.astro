@@ -15,7 +15,7 @@ const data = content.toys.map((t, i) => ({
 const copies = [0, 1, 2];
 ---
 
-<section class="popular" data-popular>
+<section class="popular" id={content.id} data-popular>
   <div class="popular__panel">
     <h2 class="h2">{content.title}</h2>
     <div class="popular__scene" data-scene>

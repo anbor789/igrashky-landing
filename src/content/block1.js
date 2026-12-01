@@ -8,10 +8,11 @@ export default {
   homeHref: '#top',
   menu: [
     { label: 'Іграшки', href: '#toys' },
-    { label: 'На замовлення', href: '#order' },
+    { label: 'Популярні', href: '#popular' },
     { label: 'Майстерня', href: '#workshop' },
+    { label: 'Про мене', href: '#about' },
     { label: 'Відгуки', href: '#reviews' },
-    { label: 'Контакти', href: '#contacts' },
+    { label: 'На замовлення', href: '#order' },
   ],
   button: 'Замовити в Telegram',
 };

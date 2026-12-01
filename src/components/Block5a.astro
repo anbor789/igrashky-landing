@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import content from '../content/block5a.js';
 ---
 
-<section class="about" data-about>
+<section class="about" id={content.id} data-about>
   <div class="about__art">
     <div class="about__spot"></div>
     <Image class="about__photo" src={content.photo.src} alt={content.photo.alt} width={360} densities={[1, 2]} />
