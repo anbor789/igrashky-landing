@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Block1 from '../components/Block1.astro';
+import Block10 from '../components/Block10.astro';
+import content from '../content/privacy.js';
+---
+
+<Layout title={content.title} description={content.meta}>
+  <Block1 home="/" />
+  <main class="privacy">
+    <div class="privacy__panel">
+      <h1 class="h2">{content.title}</h1>
+      <p class="privacy__date">{content.updated}</p>
+      {
+        content.sections.map((s) => (
+          <section class="privacy__section">
+            <h2 class="privacy__title">{s.title}</h2>
+            {s.text.map((t) => <p>{t}</p>)}
+            {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+            {s.links && (
+              <ul>
+                {s.links.map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener">{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+      <a class="btn privacy__back" href="/">{content.back}</a>
+    </div>
+  </main>
+  <Block10 home="/" />
+</Layout>
+
+<style>
+  .privacy {
+    max-width: var(--container);
+    margin: var(--space-section) auto 0;
+    padding: 0 var(--panel-inset);
+  }
+
+  .privacy__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--privacy-gap);
+    padding: var(--panel-pad);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg-pink);
+  }
+
+  .privacy__panel > * {
+    width: 100%;
+    max-width: var(--privacy-w);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .privacy__date {
+    margin-top: calc(var(--space-text) - var(--privacy-gap));
+    margin-bottom: 0;
+    font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
+    color: var(--color-text-soft);
+  }
+
+  .privacy__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-text);
+    font: var(--fw-regular) var(--fs-small) / var(--lh-body) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .privacy__section p,
+  .privacy__section ul {
+    margin: 0;
+  }
+
+  .privacy__section ul {
+    padding-left: 1.2em;
+  }
+
+  .privacy__section a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .privacy__title {
+    margin: 0;
+    font: var(--fw-medium) var(--fs-title-sm) / var(--lh-h3) var(--font-text);
+    color: var(--color-text);
+  }
+
+  .privacy__back {
+    width: auto;
+    align-self: center;
+  }
+
+  @media (min-width: 768px) {
+    .privacy__section {
+      font-size: var(--fs-body);
+    }
+  }
+</style>

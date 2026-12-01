@@ -2,6 +2,8 @@
 import content from '../content/block10.js';
 import header from '../content/block1.js';
 import site from '../content/site.js';
+
+const { home = '' } = Astro.props;
 ---
 
 <footer class="foot" id={content.id}>
@@ -16,15 +18,15 @@ import site from '../content/site.js';
     </div>
 
     <div class="foot__row">
-      <a class="foot__logo" href={header.homeHref} aria-label={header.logo.alt} set:html={header.logo.svg} />
+      <a class="foot__logo" href={home + header.homeHref} aria-label={header.logo.alt} set:html={header.logo.svg} />
       <nav class="foot__menu">
-        {header.menu.map((m) => <a href={m.href}>{m.label}</a>)}
+        {header.menu.map((m) => <a href={home + m.href}>{m.label}</a>)}
       </nav>
       <ul class="foot__contacts">
         {
           content.contacts.map((c) => (
             <li>
-              <a href={c.href} target={c.local ? undefined : '_blank'} rel={c.local ? undefined : 'noopener'} aria-label={c.label} set:html={c.icon} />
+              <a href={c.local ? home + c.href : c.href} target={c.local ? undefined : '_blank'} rel={c.local ? undefined : 'noopener'} aria-label={c.label} set:html={c.icon} />
             </li>
           ))
         }
@@ -32,7 +34,7 @@ import site from '../content/site.js';
     </div>
 
     <hr class="foot__line" />
-    <p class="foot__copy">{content.copy}</p>
+    <p class="foot__copy">{content.copy} <a href={content.privacy.href}>{content.privacy.label}</a></p>
   </div>
 </footer>
 
@@ -170,6 +172,15 @@ import site from '../content/site.js';
     margin: 0;
     font: var(--fw-regular) var(--fs-copy) / var(--lh-body) var(--font-text);
     color: var(--color-text-muted);
+  }
+
+  .foot__copy a {
+    text-decoration: underline;
+    transition: color var(--dur-fast);
+  }
+
+  .foot__copy a:hover {
+    color: var(--color-accent);
   }
 
   @media (max-width: 1023px) {

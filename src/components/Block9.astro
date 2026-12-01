@@ -16,6 +16,7 @@ import content from '../content/block9.js';
       <input class="ask__field" type="text" name="contact" placeholder={content.form.contact} aria-label={content.form.contact} maxlength="120" required />
       <textarea class="ask__field ask__field--area" name="message" placeholder={content.form.message} aria-label={content.form.message} maxlength="2000" required></textarea>
       <button class="btn ask__btn" type="submit" data-sending={content.form.sending}>{content.form.submit}</button>
+      <p class="ask__consent">{content.form.consent} <a href={content.form.consentHref}>{content.form.consentLink}</a></p>
       <p class="ask__status" role="status" data-status data-ok={content.form.ok} data-error={content.form.error}></p>
     </form>
   </div>
@@ -134,6 +135,17 @@ import content from '../content/block9.js';
     margin: 0;
     font: var(--fw-regular) var(--fs-small) / var(--lh-text) var(--font-text);
     color: var(--color-text-muted);
+  }
+
+  .ask__consent {
+    margin: 0;
+    font: var(--fw-regular) var(--fs-caption) / var(--lh-text) var(--font-text);
+    color: var(--color-text-muted);
+  }
+
+  .ask__consent a {
+    color: var(--color-accent);
+    text-decoration: underline;
   }
 
   .ask__status:empty {
